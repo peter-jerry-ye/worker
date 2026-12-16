@@ -30,16 +30,16 @@ export interface Env {
 	// MY_QUEUE: Queue;
 }
 
-import module from '../target/wasm-gc/release/build/lib/lib.wasm';
+import module from '../_build/wasm-gc/release/build/lib/lib.wasm';
 import js_ffi, { flush } from '../web/import.mjs';
 import cf_ffi from '../cloudflare/import.mjs';
-let instance = await WebAssembly.instantiate(module, { ...js_ffi, ...cf_ffi });
-let { fetch: wasm_main } = instance.exports as { _start: () => void, fetch: (req: Request, env: Env) => Response };
+const instance = await WebAssembly.instantiate(module, { ...js_ffi, ...cf_ffi });
+const { fetch: wasm_main } = instance.exports as { fetch: (req: Request, env: Env) => Response };
 
 export default {
 	async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
 		// Wasm-gc Backend
-		let response = wasm_main(request, env);
+		const response = wasm_main(request, env);
 		flush();
 		return response;
 	}

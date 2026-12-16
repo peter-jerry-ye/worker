@@ -14,14 +14,15 @@
 
 // Assume a table is created
 // wrangler d1 execute MY_DB --command 'CREATE TABLE IF NOT EXISTS users(id VARCHAR(50), password VARCHAR(50), role VARCHAR(50));'
+
 ///|
 let create_user : Handler = Handler(fn(
   request : @web.Request,
-  env : @cf.Env
+  env : @cf.Env,
 ) -> @js.Promise[@web.Response]? {
   let text = request.text()
-  text.bind(fn {
-    t => {
+  Some(
+    text.bind(t => {
       let text = t.to_string()
       try @json.parse(text) catch {
         _ =>
@@ -30,36 +31,35 @@ let create_user : Handler = Handler(fn(
             @web.ResponseInit::make().set_status(400),
           )
           |> @js.Promise::resolve
-      } else {
+      } noraise {
         {
           "username": String(username),
           "password": String(password),
           "role"? : role,
           ..
         } => {
-          let role = role.bind(Json::as_string).or("visitor")
+          let role = match role {
+            Some(String(value)) => value
+            _ => "visitor"
+          }
           let d1 = env.d1("MY_DB")
           d1
-          .prepare(
-            #| INSERT INTO users (id, password, role) VALUES (?1, ?2, ?3)
-            ,
-          )
+          .prepare("INSERT INTO users (id, password, role) VALUES (?1, ?2, ?3)")
           .bind([
             @js.JsString::from_string(username) |> @js.to_js_value,
             @js.JsString::from_string(password) |> @js.to_js_value,
             @js.JsString::from_string(role) |> @js.to_js_value,
           ])
           .run()
-          .map(fn {
-            result =>
-              if result.success() {
-                @web.Response::make()
-              } else {
-                @web.Response::make_with_string(
-                  "failed to insert",
-                  @web.ResponseInit::make().set_status(500),
-                )
-              }
+          .map(result => {
+            if result.success() {
+              @web.Response::make()
+            } else {
+              @web.Response::make_with_string(
+                "failed to insert",
+                @web.ResponseInit::make().set_status(500),
+              )
+            }
           })
         }
         _ =>
@@ -69,29 +69,24 @@ let create_user : Handler = Handler(fn(
           )
           |> @js.Promise::resolve
       }
-    }
-  })
-  |> @option.some
+    }),
+  )
 })
 
 ///|
 let get_user_role : Handler = Handler(fn(
   request : @web.Request,
-  env : @cf.Env
+  env : @cf.Env,
 ) -> @js.Promise[@web.Response]? {
-  let username : String = @web.URL::make(request.url())
-    .pathname()
-    .substring(start="/api/d1/user/".length())
+  let path = @web.URL::make(request.url()).pathname()
+  let username = path["/api/d1/user/".length():].to_owned()
   let d1 = env.d1("MY_DB")
-  d1
-  .prepare(
-    #| SELECT role FROM users WHERE id = ?1
-    ,
-  )
-  .bind([@js.JsString::from_string(username) |> @js.to_js_value])
-  .first_at("role")
-  .map(fn {
-    role =>
+  Some(
+    d1
+    .prepare("SELECT role FROM users WHERE id = ?1")
+    .bind([@js.JsString::from_string(username) |> @js.to_js_value])
+    .first_at("role")
+    .map(role => {
       if role.is_string() {
         @web.Response::make_with_string_js(
           role |> @js.from_js_value,
@@ -103,6 +98,6 @@ let get_user_role : Handler = Handler(fn(
           @web.ResponseInit::make().set_status(404),
         )
       }
-  })
-  |> @option.some
+    }),
+  )
 })

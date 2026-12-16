@@ -13,35 +13,35 @@
 //  limitations under the License.
 
 ///|
-pub type Optional[T] JsValue
+pub struct Optional[_](JsValue)
 
 ///|
-pub impl[T] FromJsValue for Optional[T] with from_js_value(value : JsValue) -> Optional[
+pub impl[T] FromJsValue for Optional[T] with fn from_js_value(value : JsValue) -> Optional[
   T,
 ] {
   Optional(value)
 }
 
 ///|
-pub impl[T] ToJsValue for Optional[T] with to_js_value(value : Optional[T]) -> JsValue {
-  value._
+pub impl[T] ToJsValue for Optional[T] with fn to_js_value(value : Optional[T]) -> JsValue {
+  value.0
 }
 
 ///|
 pub fn[T] Optional::is_undefined(self : Optional[T]) -> Bool {
-  self._.is_undefined()
+  self.0.is_undefined()
 }
 
 ///|
 pub fn[T : FromJsValue] Optional::unwrap(self : Optional[T]) -> T {
-  self._ |> from_js_value
+  self.0 |> from_js_value
 }
 
 ///|
 pub fn[T : FromJsValue] Optional::to_option(self : Optional[T]) -> T? {
-  if self._.is_undefined() {
+  if self.is_undefined() {
     None
   } else {
-    Some(from_js_value(self._))
+    Some(self.unwrap())
   }
 }

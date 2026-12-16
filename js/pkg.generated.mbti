@@ -1,0 +1,128 @@
+// Generated file, DON'T EDIT IT
+package "peter-jerry-ye/worker/js"
+
+// Values
+pub fn[T : FromJsValue] from_js_value(JsValue) -> T
+
+pub let globalThis : JsValue
+
+pub fn[T : ToJsValue] to_js_value(T) -> JsValue
+
+// Errors
+
+// Types and methods
+type JS_Symbol
+pub fn JS_Symbol::make() -> Self
+pub fn JS_Symbol::make_with_number(Double) -> Self
+pub fn JS_Symbol::make_with_string(String) -> Self
+pub fn JS_Symbol::make_with_string_js(JsString) -> Self
+pub impl FromJsValue for JS_Symbol
+pub impl ToJsValue for JS_Symbol
+
+type JsArray[_]
+pub fn[T : ToJsValue] JsArray::from_array(Array[T]) -> Self[T]
+#as_free_fn
+pub fn[T : FromJsValue] JsArray::get(Self[T], Int32) -> T
+#as_free_fn
+pub fn[T] JsArray::length(Self[T]) -> Int32
+pub fn[T] JsArray::new() -> Self[T]
+#as_free_fn
+pub fn[T : ToJsValue] JsArray::push(Self[T], T) -> Unit
+pub fn[T : FromJsValue] JsArray::to_array(Self[T]) -> Array[T]
+pub impl[T] FromJsValue for JsArray[T]
+pub impl[T] ToJsValue for JsArray[T]
+
+type JsString
+pub fn JsString::empty() -> Self
+pub fn JsString::from_code_point_js(JsArray[Int32]) -> Self
+pub fn JsString::from_string(String) -> Self
+pub fn JsString::length(Self) -> Int32
+pub fn JsString::to_code_point_js(Self) -> JsArray[Int32]
+pub fn JsString::to_string(Self) -> String
+pub impl FromJsValue for JsString
+pub impl ToJsValue for JsString
+
+#external
+pub type JsValue
+pub fn[This : ToJsValue, Arg : ToJsValue, Result : FromJsValue] JsValue::apply(Self, This, Array[Arg]) -> Result
+pub fn[This : ToJsValue, Arg, Result : FromJsValue] JsValue::apply_js(Self, This, JsArray[Arg]) -> Result
+#as_free_fn
+pub fn[T : FromJsValue] JsValue::get_with_index(Self, Int32) -> T
+#as_free_fn
+pub fn[T : FromJsValue] JsValue::get_with_string(Self, String) -> T
+#as_free_fn
+pub fn[T : FromJsValue] JsValue::get_with_string_js(Self, JsString) -> T
+#as_free_fn
+pub fn[T : FromJsValue] JsValue::get_with_symbol(Self, JS_Symbol) -> T
+#as_free_fn
+pub fn JsValue::is_bool(Self) -> Bool
+#as_free_fn
+pub fn JsValue::is_null(Self) -> Bool
+#as_free_fn
+pub fn JsValue::is_number(Self) -> Bool
+#as_free_fn
+pub fn JsValue::is_object(Self) -> Bool
+#as_free_fn
+pub fn JsValue::is_string(Self) -> Bool
+#as_free_fn
+pub fn JsValue::is_symbol(Self) -> Bool
+#as_free_fn
+pub fn JsValue::is_undefined(Self) -> Bool
+pub fn JsValue::null() -> Self
+#as_free_fn
+pub fn[T : ToJsValue] JsValue::set_with_index(Self, Int32, T) -> Unit
+#as_free_fn
+pub fn[T : ToJsValue] JsValue::set_with_string(Self, JsString, T) -> Unit
+#as_free_fn
+pub fn[T : ToJsValue] JsValue::set_with_symbol(Self, JS_Symbol, T) -> Unit
+pub fn JsValue::undefined() -> Self
+pub impl FromJsValue for JsValue
+pub impl ToJsValue for JsValue
+
+pub struct Nullable[_](JsValue)
+pub fn[T] Nullable::is_null(Self[T]) -> Bool
+pub fn[T : FromJsValue] Nullable::to_option(Self[T]) -> T?
+pub fn[T : FromJsValue] Nullable::unwrap(Self[T]) -> T
+pub impl[T] FromJsValue for Nullable[T]
+pub impl[T] ToJsValue for Nullable[T]
+
+pub struct Optional[_](JsValue)
+pub fn[T] Optional::is_undefined(Self[T]) -> Bool
+pub fn[T : FromJsValue] Optional::to_option(Self[T]) -> T?
+pub fn[T : FromJsValue] Optional::unwrap(Self[T]) -> T
+pub impl[T] FromJsValue for Optional[T]
+pub impl[T] ToJsValue for Optional[T]
+
+type Promise[_]
+#as_free_fn
+pub fn[A : FromJsValue, B] Promise::bind(Self[A], (A) -> Self[B]) -> Self[B]
+#as_free_fn
+pub fn[A : FromJsValue, B : ToJsValue] Promise::map(Self[A], (A) -> B) -> Self[B]
+pub fn[A : ToJsValue] Promise::resolve(A) -> Self[A]
+pub impl[T] FromJsValue for Promise[T]
+pub impl[T] ToJsValue for Promise[T]
+
+type Record
+pub fn Record::get(Self, String) -> JsValue
+pub fn Record::get_js(Self, JsString) -> JsValue
+pub impl FromJsValue for Record
+pub impl ToJsValue for Record
+
+// Type aliases
+
+// Traits
+pub(open) trait FromJsValue {
+  fn from_js_value(JsValue) -> Self
+}
+pub impl FromJsValue for Unit
+pub impl FromJsValue for Bool
+pub impl FromJsValue for Int32
+pub impl FromJsValue for Double
+
+pub(open) trait ToJsValue {
+  fn to_js_value(Self) -> JsValue
+}
+pub impl ToJsValue for Unit
+pub impl ToJsValue for Bool
+pub impl ToJsValue for Int32
+pub impl ToJsValue for Double

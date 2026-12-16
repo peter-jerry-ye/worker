@@ -1,0 +1,45 @@
+// Generated file, DON'T EDIT IT
+package "peter-jerry-ye/worker/lib"
+
+import {
+  "peter-jerry-ye/worker/cloudflare",
+  "peter-jerry-ye/worker/js",
+  "peter-jerry-ye/worker/web",
+}
+
+// Values
+pub fn fetch_ffi(@web.Request, @cloudflare.Env) -> @js.JsValue
+
+pub fn naive_auth_middleware(Handler, with_fall_through? : Bool) -> Handler
+
+// Errors
+
+// Types and methods
+#derive(Eq)
+pub(all) enum HTTP_Request_Method {
+  GET
+  HEAD
+  POST
+  PUT
+  DELETE
+  CONNECT
+  OPTIONS
+  PATCH
+}
+pub fn HTTP_Request_Method::from_string(String) -> Self?
+
+pub(all) struct Handler((@web.Request, @cloudflare.Env) -> @js.Promise[@web.Response]?)
+#as_free_fn
+pub fn Handler::apply(Self, @web.Request, @cloudflare.Env, default? : @js.Promise[@web.Response]) -> @js.Promise[@web.Response]
+#as_free_fn
+pub fn Handler::or(Self, Self) -> Self
+
+pub(all) struct MiddleWare((Handler) -> Handler)
+
+pub(all) struct Router((HTTP_Request_Method, String) -> Handler?)
+#as_free_fn
+pub fn Router::to_handler(Self) -> Handler
+
+// Type aliases
+
+// Traits

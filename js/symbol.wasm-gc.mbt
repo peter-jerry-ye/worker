@@ -13,16 +13,16 @@
 //  limitations under the License.
 
 ///|
-type JS_Symbol JsValue
+struct JS_Symbol(JsValue)
 
 ///|
-pub impl FromJsValue for JS_Symbol with from_js_value(value : JsValue) -> JS_Symbol {
+pub impl FromJsValue for JS_Symbol with fn from_js_value(value : JsValue) -> JS_Symbol {
   JS_Symbol(value)
 }
 
 ///|
-pub impl ToJsValue for JS_Symbol with to_js_value(value : JS_Symbol) -> JsValue {
-  value._
+pub impl ToJsValue for JS_Symbol with fn to_js_value(value : JS_Symbol) -> JsValue {
+  value.0
 }
 
 ///|

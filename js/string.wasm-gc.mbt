@@ -13,16 +13,16 @@
 //  limitations under the License.
 
 ///|
-type JsString JsValue
+struct JsString(JsValue)
 
 ///|
-pub impl FromJsValue for JsString with from_js_value(self : JsValue) -> JsString {
+pub impl FromJsValue for JsString with fn from_js_value(self : JsValue) -> JsString {
   JsString(self)
 }
 
 ///|
-pub impl ToJsValue for JsString with to_js_value(self : JsString) -> JsValue {
-  self._
+pub impl ToJsValue for JsString with fn to_js_value(self : JsString) -> JsValue {
+  self.0
 }
 
 ///|
@@ -34,10 +34,10 @@ pub fn JsString::empty() -> JsString {
 }
 
 ///|
-fn JsString::length_ffi(self : JsValue) -> Int = "peter-jerry-ye:worker/string" "length"
+fn JsString::length_ffi(self : JsValue) -> Int32 = "peter-jerry-ye:worker/string" "length"
 
 ///|
-pub fn JsString::length(self : JsString) -> Int {
+pub fn JsString::length(self : JsString) -> Int32 {
   self |> to_js_value |> JsString::length_ffi
 }
 
@@ -48,12 +48,12 @@ fn JsString::from_code_point_ffi(value : JsValue) -> JsValue = "peter-jerry-ye:w
 fn JsString::to_code_point_ffi(value : JsValue) -> JsValue = "peter-jerry-ye:worker/string" "toCodePoint"
 
 ///|
-pub fn JsString::from_code_point_js(value : JsArray[Int]) -> JsString {
+pub fn JsString::from_code_point_js(value : JsArray[Int32]) -> JsString {
   JsString::from_code_point_ffi(value |> to_js_value) |> from_js_value
 }
 
 ///|
-pub fn JsString::to_code_point_js(value : JsString) -> JsArray[Int] {
+pub fn JsString::to_code_point_js(value : JsString) -> JsArray[Int32] {
   JsString::to_code_point_ffi(value |> to_js_value) |> from_js_value
 }
 
@@ -68,7 +68,7 @@ pub fn JsString::from_string(str : String) -> JsString {
 
 ///|
 pub fn JsString::to_string(str : JsString) -> String {
-  let builder = StringBuilder::new(size_hint=str.length() * 2)
+  let builder = StringBuilder(capacity=str.length())
   for ch in str.to_code_point_js().to_array() {
     builder.write_char(ch.unsafe_to_char())
   }

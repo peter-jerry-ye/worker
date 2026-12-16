@@ -174,4 +174,5 @@ dist
 # MoonBit project
 
 target/
+_build/
 .mooncakes/

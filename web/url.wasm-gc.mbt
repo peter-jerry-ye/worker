@@ -13,7 +13,7 @@
 //  limitations under the License.
 
 ///|
-type URL @js.JsValue
+struct URL(@js.JsValue)
 
 ///|
 fn URL::make_ffi(url : @js.JsValue) -> @js.JsValue = "peter-jerry-ye:worker/url" "new"
@@ -29,20 +29,21 @@ pub fn URL::make(url : String) -> URL {
 }
 
 ///|
-pub impl @js.FromJsValue for URL with from_js_value(value : @js.JsValue) -> URL {
+pub impl @js.FromJsValue for URL with fn from_js_value(value : @js.JsValue) -> URL {
   URL(value)
 }
 
 ///|
-pub impl @js.ToJsValue for URL with to_js_value(value : URL) -> @js.JsValue {
-  value._
+pub impl @js.ToJsValue for URL with fn to_js_value(value : URL) -> @js.JsValue {
+  value.0
 }
 
 ///|
 fn URL::searchParams_ffi(self : @js.JsValue) -> @js.JsValue = "peter-jerry-ye:worker/url" "get_searchParams"
 
 ///|
-pub fn searchParams(self : URL) -> URLSearchParams {
+#as_free_fn
+pub fn URL::searchParams(self : URL) -> URLSearchParams {
   self |> @js.to_js_value |> URL::searchParams_ffi |> @js.from_js_value
 }
 
@@ -50,42 +51,44 @@ pub fn searchParams(self : URL) -> URLSearchParams {
 fn URL::pathname_ffi(self : @js.JsValue) -> @js.JsValue = "peter-jerry-ye:worker/url" "pathname"
 
 ///|
-pub fn pathname_js(self : URL) -> @js.JsString {
+#as_free_fn
+pub fn URL::pathname_js(self : URL) -> @js.JsString {
   self |> @js.to_js_value |> URL::pathname_ffi |> @js.from_js_value
 }
 
 ///|
-pub fn pathname(self : URL) -> String {
+#as_free_fn
+pub fn URL::pathname(self : URL) -> String {
   self.pathname_js().to_string()
 }
 
 ///|
-type URLSearchParams @js.JsValue
+struct URLSearchParams(@js.JsValue)
 
 ///|
-pub impl @js.FromJsValue for URLSearchParams with from_js_value(
-  value : @js.JsValue
+pub impl @js.FromJsValue for URLSearchParams with fn from_js_value(
+  value : @js.JsValue,
 ) -> URLSearchParams {
   URLSearchParams(value)
 }
 
 ///|
-pub impl @js.ToJsValue for URLSearchParams with to_js_value(
-  value : URLSearchParams
+pub impl @js.ToJsValue for URLSearchParams with fn to_js_value(
+  value : URLSearchParams,
 ) -> @js.JsValue {
-  value._
+  value.0
 }
 
 ///|
 fn URLSearchParams::has_ffi(
   self : @js.JsValue,
-  name : @js.JsValue
+  name : @js.JsValue,
 ) -> @js.JsValue = "peter-jerry-ye:worker/url_search_params" "has"
 
 ///|
 pub fn URLSearchParams::has_js(
   self : URLSearchParams,
-  name : @js.JsString
+  name : @js.JsString,
 ) -> Bool {
   URLSearchParams::has_ffi(self |> @js.to_js_value, name |> @js.to_js_value)
   |> @js.from_js_value
@@ -99,13 +102,13 @@ pub fn URLSearchParams::has(self : URLSearchParams, name : String) -> Bool {
 ///|
 fn URLSearchParams::get_ffi(
   self : @js.JsValue,
-  name : @js.JsValue
+  name : @js.JsValue,
 ) -> @js.JsValue = "peter-jerry-ye:worker/url_search_params" "get"
 
 ///|
 fn URLSearchParams::get_js(
   self : URLSearchParams,
-  name : @js.JsString
+  name : @js.JsString,
 ) -> @js.Nullable[@js.JsString] {
   URLSearchParams::get_ffi(self |> @js.to_js_value, name |> @js.to_js_value)
   |> @js.from_js_value

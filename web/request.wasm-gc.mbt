@@ -13,28 +13,31 @@
 //  limitations under the License.
 
 ///|
-type Request @js.JsValue
+struct Request(@js.JsValue)
 
 ///|
-pub impl @js.FromJsValue for Request with from_js_value(value : @js.JsValue) -> Request {
+pub impl @js.FromJsValue for Request with fn from_js_value(value : @js.JsValue) -> Request {
   Request(value)
 }
 
 ///|
-pub impl @js.ToJsValue for Request with to_js_value(value : Request) -> @js.JsValue {
-  value._
+pub impl @js.ToJsValue for Request with fn to_js_value(value : Request) -> @js.JsValue {
+  value.0
 }
 
 ///|
 fn Request::method_ffi(value : @js.JsValue) -> @js.JsValue = "peter-jerry-ye:worker/request" "get_method"
 
 ///|
-pub fn method_js(self : Request) -> @js.JsString {
+#as_free_fn
+pub fn Request::method_js(self : Request) -> @js.JsString {
   Request::method_ffi(self |> @js.to_js_value) |> @js.from_js_value
 }
 
 ///|
-pub fn method(self : Request) -> String {
+#alias(method)
+#as_free_fn(method)
+pub fn Request::http_method(self : Request) -> String {
   self.method_js().to_string()
 }
 
@@ -42,12 +45,14 @@ pub fn method(self : Request) -> String {
 fn Request::url_ffi(value : @js.JsValue) -> @js.JsValue = "peter-jerry-ye:worker/request" "get_url"
 
 ///|
-pub fn url_js(self : Request) -> @js.JsString {
+#as_free_fn
+pub fn Request::url_js(self : Request) -> @js.JsString {
   Request::url_ffi(self |> @js.to_js_value) |> @js.from_js_value
 }
 
 ///|
-pub fn url(self : Request) -> String {
+#as_free_fn
+pub fn Request::url(self : Request) -> String {
   self.url_js().to_string()
 }
 
@@ -55,7 +60,8 @@ pub fn url(self : Request) -> String {
 fn Request::headers_ffi(value : @js.JsValue) -> @js.JsValue = "peter-jerry-ye:worker/request" "get_headers"
 
 ///|
-pub fn headers(self : Request) -> Headers {
+#as_free_fn
+pub fn Request::headers(self : Request) -> Headers {
   Headers(Request::headers_ffi(self |> @js.to_js_value))
 }
 
@@ -63,12 +69,14 @@ pub fn headers(self : Request) -> Headers {
 fn Request::body_used_ffi(value : @js.JsValue) -> @js.JsValue = "peter-jerry-ye:worker/request" "get_bodyUsed"
 
 ///|
-pub fn body_used_js(self : Request) -> Bool {
+#as_free_fn
+pub fn Request::body_used_js(self : Request) -> Bool {
   Request::body_used_ffi(self |> @js.to_js_value) |> @js.from_js_value
 }
 
 ///|
-pub fn body_used(self : Request) -> Bool {
+#as_free_fn
+pub fn Request::body_used(self : Request) -> Bool {
   self.body_used_js()
 }
 
@@ -76,26 +84,28 @@ pub fn body_used(self : Request) -> Bool {
 fn Request::text_ffi(self : @js.JsValue) -> @js.JsValue = "peter-jerry-ye:worker/request" "text"
 
 ///|
-pub fn text_js(self : Request) -> @js.Promise[@js.JsString] {
+#as_free_fn
+pub fn Request::text_js(self : Request) -> @js.Promise[@js.JsString] {
   Request::text_ffi(self |> @js.to_js_value) |> @js.from_js_value
 }
 
 ///|
-pub fn text(self : Request) -> @js.Promise[@js.JsString] {
+#as_free_fn
+pub fn Request::text(self : Request) -> @js.Promise[@js.JsString] {
   self.text_js()
 }
 
 ///|
-type Headers @js.JsValue
+struct Headers(@js.JsValue)
 
 ///|
-pub impl @js.FromJsValue for Headers with from_js_value(value : @js.JsValue) -> Headers {
+pub impl @js.FromJsValue for Headers with fn from_js_value(value : @js.JsValue) -> Headers {
   Headers(value)
 }
 
 ///|
-pub impl @js.ToJsValue for Headers with to_js_value(value : Headers) -> @js.JsValue {
-  value._
+pub impl @js.ToJsValue for Headers with fn to_js_value(value : Headers) -> @js.JsValue {
+  value.0
 }
 
 ///|
@@ -104,7 +114,7 @@ fn Headers::get_ffi(self : @js.JsValue, name : @js.JsValue) -> @js.JsValue = "pe
 ///|
 pub fn Headers::get_js(
   self : Headers,
-  name : @js.JsString
+  name : @js.JsString,
 ) -> @js.Nullable[@js.JsString] {
   Headers::get_ffi(self |> @js.to_js_value, name |> @js.to_js_value)
   |> @js.from_js_value
