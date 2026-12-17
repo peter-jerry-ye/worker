@@ -1,4 +1,6 @@
-name = "peter-jerry-ye/worker"
+name = "moonbit-community/cloudflare-workers-wasmgc-demo"
+
+repository = "https://github.com/moonbit-community/cloudflare-workers-wasmgc-demo"
 
 version = "0.1.0"
 

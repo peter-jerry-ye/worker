@@ -26,7 +26,7 @@ pub impl ToJsValue for JsString with fn to_js_value(self : JsString) -> JsValue 
 }
 
 ///|
-fn JsString::empty_ffi() -> JsValue = "peter-jerry-ye:worker/string" "empty"
+fn JsString::empty_ffi() -> JsValue = "moonbit-community:cloudflare-workers-wasmgc-demo/string" "empty"
 
 ///|
 pub fn JsString::empty() -> JsString {
@@ -34,7 +34,7 @@ pub fn JsString::empty() -> JsString {
 }
 
 ///|
-fn JsString::length_ffi(self : JsValue) -> Int32 = "peter-jerry-ye:worker/string" "length"
+fn JsString::length_ffi(self : JsValue) -> Int32 = "moonbit-community:cloudflare-workers-wasmgc-demo/string" "length"
 
 ///|
 pub fn JsString::length(self : JsString) -> Int32 {
@@ -42,10 +42,10 @@ pub fn JsString::length(self : JsString) -> Int32 {
 }
 
 ///|
-fn JsString::from_code_point_ffi(value : JsValue) -> JsValue = "peter-jerry-ye:worker/string" "fromCodePoint"
+fn JsString::from_code_point_ffi(value : JsValue) -> JsValue = "moonbit-community:cloudflare-workers-wasmgc-demo/string" "fromCodePoint"
 
 ///|
-fn JsString::to_code_point_ffi(value : JsValue) -> JsValue = "peter-jerry-ye:worker/string" "toCodePoint"
+fn JsString::to_code_point_ffi(value : JsValue) -> JsValue = "moonbit-community:cloudflare-workers-wasmgc-demo/string" "toCodePoint"
 
 ///|
 pub fn JsString::from_code_point_js(value : JsArray[Int32]) -> JsString {

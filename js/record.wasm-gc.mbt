@@ -16,7 +16,7 @@
 struct Record(JsValue)
 
 ///|
-fn Record::get_ffi(self : JsValue, key : JsValue) -> JsValue = "peter-jerry-ye:worker/js" "get"
+fn Record::get_ffi(self : JsValue, key : JsValue) -> JsValue = "moonbit-community:cloudflare-workers-wasmgc-demo/js" "get"
 
 ///|
 pub fn Record::get_js(self : Record, key : JsString) -> JsValue {

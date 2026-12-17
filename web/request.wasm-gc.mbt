@@ -26,7 +26,7 @@ pub impl @js.ToJsValue for Request with fn to_js_value(value : Request) -> @js.J
 }
 
 ///|
-fn Request::method_ffi(value : @js.JsValue) -> @js.JsValue = "peter-jerry-ye:worker/request" "get_method"
+fn Request::method_ffi(value : @js.JsValue) -> @js.JsValue = "moonbit-community:cloudflare-workers-wasmgc-demo/request" "get_method"
 
 ///|
 #as_free_fn
@@ -42,7 +42,7 @@ pub fn Request::http_method(self : Request) -> String {
 }
 
 ///|
-fn Request::url_ffi(value : @js.JsValue) -> @js.JsValue = "peter-jerry-ye:worker/request" "get_url"
+fn Request::url_ffi(value : @js.JsValue) -> @js.JsValue = "moonbit-community:cloudflare-workers-wasmgc-demo/request" "get_url"
 
 ///|
 #as_free_fn
@@ -57,7 +57,7 @@ pub fn Request::url(self : Request) -> String {
 }
 
 ///|
-fn Request::headers_ffi(value : @js.JsValue) -> @js.JsValue = "peter-jerry-ye:worker/request" "get_headers"
+fn Request::headers_ffi(value : @js.JsValue) -> @js.JsValue = "moonbit-community:cloudflare-workers-wasmgc-demo/request" "get_headers"
 
 ///|
 #as_free_fn
@@ -66,7 +66,7 @@ pub fn Request::headers(self : Request) -> Headers {
 }
 
 ///|
-fn Request::body_used_ffi(value : @js.JsValue) -> @js.JsValue = "peter-jerry-ye:worker/request" "get_bodyUsed"
+fn Request::body_used_ffi(value : @js.JsValue) -> @js.JsValue = "moonbit-community:cloudflare-workers-wasmgc-demo/request" "get_bodyUsed"
 
 ///|
 #as_free_fn
@@ -81,7 +81,7 @@ pub fn Request::body_used(self : Request) -> Bool {
 }
 
 ///|
-fn Request::text_ffi(self : @js.JsValue) -> @js.JsValue = "peter-jerry-ye:worker/request" "text"
+fn Request::text_ffi(self : @js.JsValue) -> @js.JsValue = "moonbit-community:cloudflare-workers-wasmgc-demo/request" "text"
 
 ///|
 #as_free_fn
@@ -109,7 +109,7 @@ pub impl @js.ToJsValue for Headers with fn to_js_value(value : Headers) -> @js.J
 }
 
 ///|
-fn Headers::get_ffi(self : @js.JsValue, name : @js.JsValue) -> @js.JsValue = "peter-jerry-ye:worker/headers" "get"
+fn Headers::get_ffi(self : @js.JsValue, name : @js.JsValue) -> @js.JsValue = "moonbit-community:cloudflare-workers-wasmgc-demo/headers" "get"
 
 ///|
 pub fn Headers::get_js(
@@ -129,7 +129,7 @@ pub fn Headers::get(self : Headers, name : String) -> String? {
 }
 
 ///|
-fn Headers::has_ffi(self : @js.JsValue, name : @js.JsValue) -> @js.JsValue = "peter-jerry-ye:worker/headers" "has"
+fn Headers::has_ffi(self : @js.JsValue, name : @js.JsValue) -> @js.JsValue = "moonbit-community:cloudflare-workers-wasmgc-demo/headers" "has"
 
 ///|
 fn Headers::has_js(self : Headers, name : @js.JsString) -> Bool {

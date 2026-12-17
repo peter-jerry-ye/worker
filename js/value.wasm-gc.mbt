@@ -47,10 +47,10 @@ pub impl FromJsValue for Unit with fn from_js_value(_unit) {
 }
 
 ///|
-fn bool_to_js(value : Bool) -> JsValue = "peter-jerry-ye:worker/js" "identity"
+fn bool_to_js(value : Bool) -> JsValue = "moonbit-community:cloudflare-workers-wasmgc-demo/js" "identity"
 
 ///|
-fn js_to_bool(value : JsValue) -> Bool = "peter-jerry-ye:worker/js" "identity"
+fn js_to_bool(value : JsValue) -> Bool = "moonbit-community:cloudflare-workers-wasmgc-demo/js" "identity"
 
 ///|
 pub impl ToJsValue for Bool with fn to_js_value(value) {
@@ -63,10 +63,10 @@ pub impl FromJsValue for Bool with fn from_js_value(value) {
 }
 
 ///|
-fn int_to_js(value : Int32) -> JsValue = "peter-jerry-ye:worker/js" "identity"
+fn int_to_js(value : Int32) -> JsValue = "moonbit-community:cloudflare-workers-wasmgc-demo/js" "identity"
 
 ///|
-fn js_to_int(value : JsValue) -> Int32 = "peter-jerry-ye:worker/js" "identity"
+fn js_to_int(value : JsValue) -> Int32 = "moonbit-community:cloudflare-workers-wasmgc-demo/js" "identity"
 
 ///|
 pub impl ToJsValue for Int32 with fn to_js_value(value) {
@@ -79,10 +79,10 @@ pub impl FromJsValue for Int32 with fn from_js_value(value) {
 }
 
 ///|
-fn double_to_js(value : Double) -> JsValue = "peter-jerry-ye:worker/js" "identity"
+fn double_to_js(value : Double) -> JsValue = "moonbit-community:cloudflare-workers-wasmgc-demo/js" "identity"
 
 ///|
-fn js_to_double(value : JsValue) -> Double = "peter-jerry-ye:worker/js" "identity"
+fn js_to_double(value : JsValue) -> Double = "moonbit-community:cloudflare-workers-wasmgc-demo/js" "identity"
 
 ///|
 pub impl ToJsValue for Double with fn to_js_value(value) {
@@ -106,41 +106,41 @@ pub impl FromJsValue for JsValue with fn from_js_value(value) {
 
 ///|
 #as_free_fn
-pub fn JsValue::is_bool(self : JsValue) -> Bool = "peter-jerry-ye:worker/js" "is_bool"
+pub fn JsValue::is_bool(self : JsValue) -> Bool = "moonbit-community:cloudflare-workers-wasmgc-demo/js" "is_bool"
 
 ///|
 #as_free_fn
-pub fn JsValue::is_null(self : JsValue) -> Bool = "peter-jerry-ye:worker/js" "is_null"
+pub fn JsValue::is_null(self : JsValue) -> Bool = "moonbit-community:cloudflare-workers-wasmgc-demo/js" "is_null"
 
 ///|
 #as_free_fn
-pub fn JsValue::is_undefined(self : JsValue) -> Bool = "peter-jerry-ye:worker/js" "is_undefined"
+pub fn JsValue::is_undefined(self : JsValue) -> Bool = "moonbit-community:cloudflare-workers-wasmgc-demo/js" "is_undefined"
 
 ///|
 #as_free_fn
-pub fn JsValue::is_number(self : JsValue) -> Bool = "peter-jerry-ye:worker/js" "is_number"
+pub fn JsValue::is_number(self : JsValue) -> Bool = "moonbit-community:cloudflare-workers-wasmgc-demo/js" "is_number"
 
 ///|
 #as_free_fn
-pub fn JsValue::is_string(self : JsValue) -> Bool = "peter-jerry-ye:worker/js" "is_string"
+pub fn JsValue::is_string(self : JsValue) -> Bool = "moonbit-community:cloudflare-workers-wasmgc-demo/js" "is_string"
 
 ///|
 #as_free_fn
-pub fn JsValue::is_object(self : JsValue) -> Bool = "peter-jerry-ye:worker/js" "is_object"
+pub fn JsValue::is_object(self : JsValue) -> Bool = "moonbit-community:cloudflare-workers-wasmgc-demo/js" "is_object"
 
 ///|
 #as_free_fn
-pub fn JsValue::is_symbol(self : JsValue) -> Bool = "peter-jerry-ye:worker/js" "is_symbol"
+pub fn JsValue::is_symbol(self : JsValue) -> Bool = "moonbit-community:cloudflare-workers-wasmgc-demo/js" "is_symbol"
 
 ///|
-fn get_globalThis() -> JsValue = "peter-jerry-ye:worker/js" "globalThis"
+fn get_globalThis() -> JsValue = "moonbit-community:cloudflare-workers-wasmgc-demo/js" "globalThis"
 
 ///|
 pub let globalThis : JsValue = get_globalThis()
 
 ///|
 /// https://tc39.es/ecma262/#sec-object-type
-fn JsValue::get_ffi(self : JsValue, key : JsValue) -> JsValue = "peter-jerry-ye:worker/js" "get"
+fn JsValue::get_ffi(self : JsValue, key : JsValue) -> JsValue = "moonbit-community:cloudflare-workers-wasmgc-demo/js" "get"
 
 ///|
 #as_free_fn
@@ -180,7 +180,7 @@ pub fn[T : FromJsValue] JsValue::get_with_index(
 
 ///|
 /// https://tc39.es/ecma262/#sec-object-type
-fn JsValue::set_ffi(self : JsValue, key : JsValue, value : JsValue) = "peter-jerry-ye:worker/js" "set"
+fn JsValue::set_ffi(self : JsValue, key : JsValue, value : JsValue) = "moonbit-community:cloudflare-workers-wasmgc-demo/js" "set"
 
 ///|
 #as_free_fn
@@ -213,17 +213,17 @@ pub fn[T : ToJsValue] JsValue::set_with_index(
 }
 
 ///|
-pub fn JsValue::null() -> JsValue = "peter-jerry-ye:worker/js" "null"
+pub fn JsValue::null() -> JsValue = "moonbit-community:cloudflare-workers-wasmgc-demo/js" "null"
 
 ///|
-pub fn JsValue::undefined() -> JsValue = "peter-jerry-ye:worker/js" "undefined"
+pub fn JsValue::undefined() -> JsValue = "moonbit-community:cloudflare-workers-wasmgc-demo/js" "undefined"
 
 ///|
 fn JsValue::apply_ffi(
   self : JsValue,
   this : JsValue,
   args : JsValue,
-) -> JsValue = "peter-jerry-ye:worker/js" "apply"
+) -> JsValue = "moonbit-community:cloudflare-workers-wasmgc-demo/js" "apply"
 
 ///|
 pub fn[This : ToJsValue, Arg, Result : FromJsValue] JsValue::apply_js(

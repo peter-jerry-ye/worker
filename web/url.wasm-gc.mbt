@@ -16,7 +16,7 @@
 struct URL(@js.JsValue)
 
 ///|
-fn URL::make_ffi(url : @js.JsValue) -> @js.JsValue = "peter-jerry-ye:worker/url" "new"
+fn URL::make_ffi(url : @js.JsValue) -> @js.JsValue = "moonbit-community:cloudflare-workers-wasmgc-demo/url" "new"
 
 ///|
 pub fn URL::make_js(url : @js.JsString) -> URL {
@@ -39,7 +39,7 @@ pub impl @js.ToJsValue for URL with fn to_js_value(value : URL) -> @js.JsValue {
 }
 
 ///|
-fn URL::searchParams_ffi(self : @js.JsValue) -> @js.JsValue = "peter-jerry-ye:worker/url" "get_searchParams"
+fn URL::searchParams_ffi(self : @js.JsValue) -> @js.JsValue = "moonbit-community:cloudflare-workers-wasmgc-demo/url" "get_searchParams"
 
 ///|
 #as_free_fn
@@ -48,7 +48,7 @@ pub fn URL::searchParams(self : URL) -> URLSearchParams {
 }
 
 ///|
-fn URL::pathname_ffi(self : @js.JsValue) -> @js.JsValue = "peter-jerry-ye:worker/url" "pathname"
+fn URL::pathname_ffi(self : @js.JsValue) -> @js.JsValue = "moonbit-community:cloudflare-workers-wasmgc-demo/url" "pathname"
 
 ///|
 #as_free_fn
@@ -83,7 +83,7 @@ pub impl @js.ToJsValue for URLSearchParams with fn to_js_value(
 fn URLSearchParams::has_ffi(
   self : @js.JsValue,
   name : @js.JsValue,
-) -> @js.JsValue = "peter-jerry-ye:worker/url_search_params" "has"
+) -> @js.JsValue = "moonbit-community:cloudflare-workers-wasmgc-demo/url_search_params" "has"
 
 ///|
 pub fn URLSearchParams::has_js(
@@ -103,7 +103,7 @@ pub fn URLSearchParams::has(self : URLSearchParams, name : String) -> Bool {
 fn URLSearchParams::get_ffi(
   self : @js.JsValue,
   name : @js.JsValue,
-) -> @js.JsValue = "peter-jerry-ye:worker/url_search_params" "get"
+) -> @js.JsValue = "moonbit-community:cloudflare-workers-wasmgc-demo/url_search_params" "get"
 
 ///|
 fn URLSearchParams::get_js(

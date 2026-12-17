@@ -30,7 +30,7 @@ pub impl[T] ToJsValue for Promise[T] with fn to_js_value(value : Promise[T]) -> 
 }
 
 ///|
-fn then_ffi(promise : JsValue, f : (JsValue) -> JsValue) -> JsValue = "peter-jerry-ye:worker/promise" "then"
+fn then_ffi(promise : JsValue, f : (JsValue) -> JsValue) -> JsValue = "moonbit-community:cloudflare-workers-wasmgc-demo/promise" "then"
 
 ///|
 #as_free_fn
@@ -51,7 +51,7 @@ pub fn[A : FromJsValue, B] Promise::bind(
 }
 
 ///|
-fn Promise::resolve_ffi(value : JsValue) -> JsValue = "peter-jerry-ye:worker/promise" "resolve"
+fn Promise::resolve_ffi(value : JsValue) -> JsValue = "moonbit-community:cloudflare-workers-wasmgc-demo/promise" "resolve"
 
 ///|
 pub fn[A : ToJsValue] Promise::resolve(value : A) -> Promise[A] {

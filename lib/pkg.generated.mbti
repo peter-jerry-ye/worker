@@ -1,10 +1,10 @@
 // Generated file, DON'T EDIT IT
-package "peter-jerry-ye/worker/lib"
+package "moonbit-community/cloudflare-workers-wasmgc-demo/lib"
 
 import {
-  "peter-jerry-ye/worker/cloudflare",
-  "peter-jerry-ye/worker/js",
-  "peter-jerry-ye/worker/web",
+  "moonbit-community/cloudflare-workers-wasmgc-demo/cloudflare",
+  "moonbit-community/cloudflare-workers-wasmgc-demo/js",
+  "moonbit-community/cloudflare-workers-wasmgc-demo/web",
 }
 
 // Values
