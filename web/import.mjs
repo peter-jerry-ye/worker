@@ -19,7 +19,7 @@ export const flush = f;
 /** @type {WebAssembly.Imports} */
 export default {
     ...ffi,
-    "moonbit-community:worker/array": {
+    "moonbit-community:cloudflare-workers-wasmgc-demo/array": {
         new: () => [],
         /** @type {(array: any[], value: any) => void} */
         push: (array, value) => { array.push(value) },
@@ -28,32 +28,32 @@ export default {
         /** @type {(array: any[]) => number} */
         length: (array) => array.length,
     },
-    "moonbit-community:worker/url": {
+    "moonbit-community:cloudflare-workers-wasmgc-demo/url": {
         new: (/** @type {string | URL} */ url) => new URL(url),
         get_searchParams: (/** @type {URL} */ url) => url.searchParams,
         pathname: (/** @type {URL} */ url) => url.pathname,
     },
-    "moonbit-community:worker/url_search_params": {
+    "moonbit-community:cloudflare-workers-wasmgc-demo/url_search_params": {
         has: (/** @type {URLSearchParams} */ searchParams, /** @type {string} */ name) => searchParams.has(name),
         get: (/** @type {URLSearchParams} */ searchParams, /** @type {string} */ name) => searchParams.get(name),
     },
-    "moonbit-community:worker/request": {
+    "moonbit-community:cloudflare-workers-wasmgc-demo/request": {
         get_method: (/** @type {Request} */ request) => request.method,
         get_url: (/** @type {Request} */ request) => request.url,
         get_headers: (/** @type {Request} */ request) => request.headers,
         get_bodyUsed: (/** @type {Request} */ request) => request.bodyUsed,
         text: (/** @type {Request} */ request) => request.text(),
     },
-    "moonbit-community:worker/headers": {
+    "moonbit-community:cloudflare-workers-wasmgc-demo/headers": {
         get: (/** @type {Headers} */ headers, /** @type {String} */ name) => headers.get(name),
         get_all: (/** @type {Headers} */ headers, /** @type {String} */ name) => headers.getAll(name),
         has: (/** @type {Headers} */ headers, /** @type {String} */ name) => headers.has(name),
     },
-    "moonbit-community:worker/response": {
+    "moonbit-community:cloudflare-workers-wasmgc-demo/response": {
         make: () => new Response(),
         make_with_string: (/** @type {String} */ string, /** @type {ResponseInit} */ init) => new Response(string, init),
     },
-    "moonbit-community:worker/response_init": {
+    "moonbit-community:cloudflare-workers-wasmgc-demo/response_init": {
         make: () => ({}),
         set_status: (/** @type {ResponseInit} */ init, /** @type {Number} */ status) => ({ ...init, status }),
         set_status_text: (/** @type {ResponseInit} */ init, /** @type {String} */ statusText) => ({ ...init, statusText }),

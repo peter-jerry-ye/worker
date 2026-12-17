@@ -1,8 +1,8 @@
 // Generated file, DON'T EDIT IT
-package "moonbit-community/worker/web"
+package "moonbit-community/cloudflare-workers-wasmgc-demo/web"
 
 import {
-  "moonbit-community/worker/js",
+  "moonbit-community/cloudflare-workers-wasmgc-demo/js",
 }
 
 // Values

@@ -1,5 +1,5 @@
 // Generated file, DON'T EDIT IT
-package "moonbit-community/worker/js"
+package "moonbit-community/cloudflare-workers-wasmgc-demo/js"
 
 // Values
 pub fn[T : FromJsValue] from_js_value(JsValue) -> T

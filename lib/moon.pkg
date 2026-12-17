@@ -1,8 +1,8 @@
 import {
   "moonbitlang/core/json",
-  "moonbit-community/worker/js",
-  "moonbit-community/worker/web",
-  "moonbit-community/worker/cloudflare" @cf,
+  "moonbit-community/cloudflare-workers-wasmgc-demo/js",
+  "moonbit-community/cloudflare-workers-wasmgc-demo/web",
+  "moonbit-community/cloudflare-workers-wasmgc-demo/cloudflare" @cf,
 }
 
 pkgtype(kind: "foreign_library")

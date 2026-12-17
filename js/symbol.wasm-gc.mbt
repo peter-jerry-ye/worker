@@ -26,7 +26,7 @@ pub impl ToJsValue for JS_Symbol with fn to_js_value(value : JS_Symbol) -> JsVal
 }
 
 ///|
-fn JS_Symbol::make_ffi(value : JsValue) -> JsValue = "moonbit-community:worker/js" "symbol"
+fn JS_Symbol::make_ffi(value : JsValue) -> JsValue = "moonbit-community:cloudflare-workers-wasmgc-demo/js" "symbol"
 
 ///|
 pub fn JS_Symbol::make() -> JS_Symbol {
