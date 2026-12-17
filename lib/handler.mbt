@@ -13,6 +13,7 @@
 //  limitations under the License.
 
 ///|
+#derive(Eq)
 pub(all) enum HTTP_Request_Method {
   GET
   HEAD
@@ -22,7 +23,7 @@ pub(all) enum HTTP_Request_Method {
   CONNECT
   OPTIONS
   PATCH
-} derive(Eq)
+}
 
 ///|
 pub fn HTTP_Request_Method::from_string(s : String) -> HTTP_Request_Method? {
@@ -40,23 +41,25 @@ pub fn HTTP_Request_Method::from_string(s : String) -> HTTP_Request_Method? {
 }
 
 ///|
-pub(all) type Handler (@web.Request, @cf.Env) -> @js.Promise[@web.Response]?
+pub(all) struct Handler((@web.Request, @cf.Env) -> @js.Promise[@web.Response]?)
 
 ///|
-pub fn or(self : Handler, other : Handler) -> Handler {
+#as_free_fn
+pub fn Handler::or(self : Handler, other : Handler) -> Handler {
   Handler(fn(
     request : @web.Request,
-    env : @cf.Env
+    env : @cf.Env,
   ) -> @js.Promise[@web.Response]? {
-    match (self._)(request, env) {
+    match (self.0)(request, env) {
       Some(response) => Some(response)
-      None => (other._)(request, env)
+      None => (other.0)(request, env)
     }
   })
 }
 
 ///|
-pub fn apply(
+#as_free_fn
+pub fn Handler::apply(
   self : Handler,
   request : @web.Request,
   env : @cf.Env,
@@ -64,27 +67,28 @@ pub fn apply(
       "Not Found",
       @web.ResponseInit::make().set_status(404),
     )
-    |> @js.Promise::resolve
+    |> @js.Promise::resolve,
 ) -> @js.Promise[@web.Response] {
-  (self._)(request, env).or(default)
+  (self.0)(request, env).unwrap_or(default)
 }
 
 ///|
-pub(all) type Router (HTTP_Request_Method, String) -> Handler?
+pub(all) struct Router((HTTP_Request_Method, String) -> Handler?)
 
 ///|
-pub fn to_handler(self : Router) -> Handler {
+#as_free_fn
+pub fn Router::to_handler(self : Router) -> Handler {
   let Router(router) = self
   Handler(fn(
     request : @web.Request,
-    env : @cf.Env
+    env : @cf.Env,
   ) -> @js.Promise[@web.Response]? {
     let path = @web.URL::make(request.url()).pathname()
-    HTTP_Request_Method::from_string(request.method())
-    .bind(fn { m => router(m, path) })
-    .bind(fn { Handler(handler) => handler(request, env) })
+    HTTP_Request_Method::from_string(request.http_method())
+    .bind(m => router(m, path))
+    .bind(handler => (handler.0)(request, env))
   })
 }
 
 ///|
-pub(all) type MiddleWare (Handler) -> Handler
+pub(all) struct MiddleWare((Handler) -> Handler)

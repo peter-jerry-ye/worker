@@ -13,28 +13,29 @@
 //  limitations under the License.
 
 ///|
+#export_name("fetch")
 pub fn fetch_ffi(request : @web.Request, env : @cf.Env) -> @js.JsValue {
   fetch(request, env) |> @js.to_js_value
 }
 
 ///|
 fn fetch(request : @web.Request, env : @cf.Env) -> @js.Promise[@web.Response] {
-  let secured_router = Router::Router(fn {
-    GET, "/api/kv" => Some(get_handler)
-    PUT, "/api/kv" => Some(put_handler)
-    _, _ => Some(hello_handler)
+  let secured_router = Router((verb, path) => {
+    match (verb, path) {
+      (GET, "/api/kv") => Some(get_handler)
+      (PUT, "/api/kv") => Some(put_handler)
+      _ => Some(hello_handler)
+    }
   })
-  let router = Router::Router(fn {
-    GET, "/" => Some(hello_handler)
-    PUT, "/api/d1/user" => Some(create_user)
-    method, path =>
-      if method == GET && path.has_prefix("/api/d1/user/") {
-        Some(get_user_role)
-      } else if path.has_prefix("/api") { // TODO: use slice match
-        secured_router.to_handler() |> naive_auth_middleware |> @option.some
-      } else {
-        None
-      }
+  let router = Router((verb, path) => {
+    match (verb, path) {
+      (GET, "/") => Some(hello_handler)
+      (PUT, "/api/d1/user") => Some(create_user)
+      (GET, [.. "/api/d1/user/", ..]) => Some(get_user_role)
+      (_, [.. "/api", ..]) =>
+        Some(naive_auth_middleware(secured_router.to_handler()))
+      _ => None
+    }
   })
   router.to_handler().apply(request, env)
 }
@@ -42,21 +43,26 @@ fn fetch(request : @web.Request, env : @cf.Env) -> @js.Promise[@web.Response] {
 ///|
 let hello_handler : Handler = Handler(fn(
   _request : @web.Request,
-  _env : @cf.Env
+  _env : @cf.Env,
 ) -> @js.Promise[@web.Response]? {
-  @web.Response::make_with_string("Hello, World!", @web.ResponseInit::make())
-  |> @js.Promise::resolve
-  |> @option.some
+  Some(
+    @js.Promise::resolve(
+      @web.Response::make_with_string(
+        "Hello, World!",
+        @web.ResponseInit::make(),
+      ),
+    ),
+  )
 })
 
 ///|
 let put_handler : Handler = Handler(fn(
   request : @web.Request,
-  env : @cf.Env
+  env : @cf.Env,
 ) -> @js.Promise[@web.Response]? {
   let text = request.text_js()
-  text.bind(fn {
-    t => {
+  Some(
+    text.bind(t => {
       let text = t.to_string()
       try @json.parse(text) catch {
         _ =>
@@ -65,7 +71,7 @@ let put_handler : Handler = Handler(fn(
             @web.ResponseInit::make().set_status(400),
           )
           |> @js.Promise::resolve
-      } else {
+      } noraise {
         { "key": String(key), "value": String(value), .. } =>
           env
           .kv("MY_KV_NAMESPACE")
@@ -78,55 +84,58 @@ let put_handler : Handler = Handler(fn(
           )
           |> @js.Promise::resolve
       }
-    }
-  })
-  |> @option.some
+    }),
+  )
 })
 
 ///|
 let get_handler : Handler = Handler(fn(
   request : @web.Request,
-  env : @cf.Env
+  env : @cf.Env,
 ) -> @js.Promise[@web.Response]? {
   let params = @web.URL::make(request.url()).searchParams()
   params
   .get("key")
-  .map(fn {
-    key =>
-      env
-      .kv("MY_KV_NAMESPACE")
-      .get_string(key)
-      .map(fn(str : @js.Nullable[@js.JsString]) -> @web.Response {
-        let result = str.to_option().map(@js.JsString::to_string).or("null")
-        @web.Response::make_with_string(
-          "\{key} -> \{result}",
-          @web.ResponseInit::make(),
-        )
-      })
+  .map(key => {
+    env
+    .kv("MY_KV_NAMESPACE")
+    .get_string(key)
+    .map(fn(str : @js.Nullable[@js.JsString]) -> @web.Response {
+      let result = str
+        .to_option()
+        .map(@js.JsString::to_string)
+        .unwrap_or("null")
+      @web.Response::make_with_string(
+        "\{key} -> \{result}",
+        @web.ResponseInit::make(),
+      )
+    })
   })
 })
 
 ///|
 pub fn naive_auth_middleware(
   handler : Handler,
-  with_fall_through~ : Bool = false
+  with_fall_through~ : Bool = false,
 ) -> Handler {
   Handler(fn(
     request : @web.Request,
-    env : @cf.Env
+    env : @cf.Env,
   ) -> @js.Promise[@web.Response]? {
     let headers = request.headers()
-    if headers.get("Authorization").or("") == "MoonBit" {
-      (handler._)(request, env)
+    if headers.get("Authorization") is Some("MoonBit") {
+      (handler.0)(request, env)
     } else if with_fall_through {
       None
     } else {
-      @web.Response::make_with_string(
-        "Unauthorized",
-        @web.ResponseInit::make().set_status(401),
+      Some(
+        @js.Promise::resolve(
+          @web.Response::make_with_string(
+            "Unauthorized",
+            @web.ResponseInit::make().set_status(401),
+          ),
+        ),
       )
-      |> @js.Promise::resolve
-      |> @option.some
     }
   })
 }

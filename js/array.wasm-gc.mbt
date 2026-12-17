@@ -13,7 +13,7 @@
 //  limitations under the License.
 
 ///|
-type JsArray[T] JsValue
+struct JsArray[_](JsValue)
 
 ///|
 fn JsArray::new_ffi() -> JsValue = "peter-jerry-ye:worker/array" "new"
@@ -22,18 +22,18 @@ fn JsArray::new_ffi() -> JsValue = "peter-jerry-ye:worker/array" "new"
 fn JsArray::push_ffi(array : JsValue, value : JsValue) = "peter-jerry-ye:worker/array" "push"
 
 ///|
-fn JsArray::length_ffi(self : JsValue) -> Int = "peter-jerry-ye:worker/array" "length"
+fn JsArray::length_ffi(self : JsValue) -> Int32 = "peter-jerry-ye:worker/array" "length"
 
 ///|
-pub impl[T] FromJsValue for JsArray[T] with from_js_value(value : JsValue) -> JsArray[
+pub impl[T] FromJsValue for JsArray[T] with fn from_js_value(value : JsValue) -> JsArray[
   T,
 ] {
   JsArray(value)
 }
 
 ///|
-pub impl[T] ToJsValue for JsArray[T] with to_js_value(arr : JsArray[T]) -> JsValue {
-  arr._
+pub impl[T] ToJsValue for JsArray[T] with fn to_js_value(arr : JsArray[T]) -> JsValue {
+  arr.0
 }
 
 ///|
@@ -42,36 +42,33 @@ pub fn[T] JsArray::new() -> JsArray[T] {
 }
 
 ///|
-pub fn[T : FromJsValue] get(self : JsArray[T], index : Int) -> T {
-  self._.get_with_index(index)
+#as_free_fn
+pub fn[T : FromJsValue] JsArray::get(self : JsArray[T], index : Int32) -> T {
+  self.0.get_with_index(index)
 }
 
 ///|
-pub fn[T : ToJsValue] push(self : JsArray[T], value : T) -> Unit {
-  self._ |> JsArray::push_ffi(to_js_value(value))
+#as_free_fn
+pub fn[T : ToJsValue] JsArray::push(self : JsArray[T], value : T) -> Unit {
+  JsArray::push_ffi(self.0, to_js_value(value))
 }
 
 ///|
-pub fn[T] length(self : JsArray[T]) -> Int {
-  JsArray::length_ffi(self._)
+#as_free_fn
+pub fn[T] JsArray::length(self : JsArray[T]) -> Int32 {
+  JsArray::length_ffi(self.0)
 }
 
 ///|
 pub fn[T : FromJsValue] JsArray::to_array(value : JsArray[T]) -> Array[T] {
-  let array = Array::new(capacity=value.length())
-  for i = 0; i < value.length(); i = i + 1 {
-    array.push(value.get(i))
-  }
-  array
+  Array::makei(value.length(), i => value.get(i))
 }
 
 ///|
 pub fn[T : ToJsValue] JsArray::from_array(arr : Array[T]) -> JsArray[T] {
   let array = JsArray::new()
-  arr.each(fn { v => array.push(v) })
+  for v in arr {
+    array.push(v)
+  }
   array
 }
-
-// pub fn ToJsValue::to_js_value[T](array : @vec.Vec[T]) -> JS_Value = "peter-jerry-ye:worker/js" "identity"
-
-// pub fn FromJsValue::from_js_value[T](value : JS_Value) -> @vec.Vec[T] = "peter-jerry-ye:worker/js" "identity"

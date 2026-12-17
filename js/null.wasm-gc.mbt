@@ -13,31 +13,35 @@
 //  limitations under the License.
 
 ///|
-pub type Nullable[T] JsValue
+pub struct Nullable[_](JsValue)
 
 ///|
-pub impl[T] FromJsValue for Nullable[T] with from_js_value(value : JsValue) -> Nullable[
+pub impl[T] FromJsValue for Nullable[T] with fn from_js_value(value : JsValue) -> Nullable[
   T,
 ] {
   Nullable(value)
 }
 
 ///|
-pub impl[T] ToJsValue for Nullable[T] with to_js_value(value : Nullable[T]) -> JsValue {
-  value._
+pub impl[T] ToJsValue for Nullable[T] with fn to_js_value(value : Nullable[T]) -> JsValue {
+  value.0
 }
 
 ///|
 pub fn[T] Nullable::is_null(self : Nullable[T]) -> Bool {
-  self._.is_null()
+  self.0.is_null()
 }
 
 ///|
 pub fn[T : FromJsValue] Nullable::unwrap(self : Nullable[T]) -> T {
-  self._ |> from_js_value
+  self.0 |> from_js_value
 }
 
 ///|
 pub fn[T : FromJsValue] Nullable::to_option(self : Nullable[T]) -> T? {
-  @option.unless(self.is_null(), fn() { self.unwrap() })
+  if self.is_null() {
+    None
+  } else {
+    Some(self.unwrap())
+  }
 }

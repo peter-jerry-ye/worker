@@ -13,19 +13,19 @@
 //  limitations under the License.
 
 ///|
-struct Promise[T] {
+struct Promise[_] {
   val : JsValue
 }
 
 ///|
-pub impl[T] FromJsValue for Promise[T] with from_js_value(value : JsValue) -> Promise[
+pub impl[T] FromJsValue for Promise[T] with fn from_js_value(value : JsValue) -> Promise[
   T,
 ] {
-  { val: value }
+  { val: value, }
 }
 
 ///|
-pub impl[T] ToJsValue for Promise[T] with to_js_value(value : Promise[T]) -> JsValue {
+pub impl[T] ToJsValue for Promise[T] with fn to_js_value(value : Promise[T]) -> JsValue {
   value.val
 }
 
@@ -33,23 +33,21 @@ pub impl[T] ToJsValue for Promise[T] with to_js_value(value : Promise[T]) -> JsV
 fn then_ffi(promise : JsValue, f : (JsValue) -> JsValue) -> JsValue = "peter-jerry-ye:worker/promise" "then"
 
 ///|
-pub fn[A : FromJsValue, B : ToJsValue] map(
+#as_free_fn
+pub fn[A : FromJsValue, B : ToJsValue] Promise::map(
   self : Promise[A],
-  f : (A) -> B
+  f : (A) -> B,
 ) -> Promise[B] {
-  Promise::{
-    val: self.val |> then_ffi(fn { a => f(a |> from_js_value) |> to_js_value }),
-  }
+  Promise::{ val: then_ffi(self.val, a => to_js_value(f(from_js_value(a)))), }
 }
 
 ///|
-pub fn[A : FromJsValue, B : ToJsValue] bind(
+#as_free_fn
+pub fn[A : FromJsValue, B] Promise::bind(
   self : Promise[A],
-  f : (A) -> Promise[B]
+  f : (A) -> Promise[B],
 ) -> Promise[B] {
-  Promise::{
-    val: self.val |> then_ffi(fn { a => (a |> from_js_value |> f).val }),
-  }
+  Promise::{ val: then_ffi(self.val, a => f(from_js_value(a)).val), }
 }
 
 ///|
@@ -57,5 +55,5 @@ fn Promise::resolve_ffi(value : JsValue) -> JsValue = "peter-jerry-ye:worker/pro
 
 ///|
 pub fn[A : ToJsValue] Promise::resolve(value : A) -> Promise[A] {
-  { val: Promise::resolve_ffi(value.to_js_value()) }
+  { val: Promise::resolve_ffi(value.to_js_value()), }
 }

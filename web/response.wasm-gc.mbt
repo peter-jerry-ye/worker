@@ -13,28 +13,28 @@
 //  limitations under the License.
 
 ///|
-type Response @js.JsValue
+struct Response(@js.JsValue)
 
 ///|
-pub impl @js.FromJsValue for Response with from_js_value(value : @js.JsValue) -> Response {
+pub impl @js.FromJsValue for Response with fn from_js_value(value : @js.JsValue) -> Response {
   Response(value)
 }
 
 ///|
-pub impl @js.ToJsValue for Response with to_js_value(value : Response) -> @js.JsValue {
-  value._
+pub impl @js.ToJsValue for Response with fn to_js_value(value : Response) -> @js.JsValue {
+  value.0
 }
 
 ///|
 fn Response::make_with_string_ffi(
   body : @js.JsValue,
-  init : @js.JsValue
+  init : @js.JsValue,
 ) -> @js.JsValue = "peter-jerry-ye:worker/response" "make_with_string"
 
 ///|
 pub fn Response::make_with_string_js(
   body : @js.JsString,
-  init : ResponseInit
+  init : ResponseInit,
 ) -> Response {
   Response::make_with_string_ffi(
     body |> @js.to_js_value,
@@ -46,7 +46,7 @@ pub fn Response::make_with_string_js(
 ///|
 pub fn Response::make_with_string(
   body : String,
-  init : ResponseInit
+  init : ResponseInit,
 ) -> Response {
   Response::make_with_string_js(@js.JsString::from_string(body), init)
 }
@@ -60,18 +60,20 @@ pub fn Response::make() -> Response {
 }
 
 ///|
-type ResponseInit @js.JsValue
+struct ResponseInit(@js.JsValue)
 
 ///|
-pub impl @js.FromJsValue for ResponseInit with from_js_value(
-  value : @js.JsValue
+pub impl @js.FromJsValue for ResponseInit with fn from_js_value(
+  value : @js.JsValue,
 ) -> ResponseInit {
   ResponseInit(value)
 }
 
 ///|
-pub impl @js.ToJsValue for ResponseInit with to_js_value(value : ResponseInit) -> @js.JsValue {
-  value._
+pub impl @js.ToJsValue for ResponseInit with fn to_js_value(
+  value : ResponseInit,
+) -> @js.JsValue {
+  value.0
 }
 
 ///|
@@ -85,11 +87,15 @@ pub fn ResponseInit::make() -> ResponseInit {
 ///|
 fn ResponseInit::set_status_ffi(
   value : @js.JsValue,
-  status : @js.JsValue
+  status : @js.JsValue,
 ) -> @js.JsValue = "peter-jerry-ye:worker/response_init" "set_status"
 
 ///|
-pub fn set_status(self : ResponseInit, status : Int) -> ResponseInit {
+#as_free_fn
+pub fn ResponseInit::set_status(
+  self : ResponseInit,
+  status : Int32,
+) -> ResponseInit {
   ResponseInit::set_status_ffi(
     self |> @js.to_js_value,
     status |> @js.to_js_value,
@@ -100,13 +106,14 @@ pub fn set_status(self : ResponseInit, status : Int) -> ResponseInit {
 ///|
 pub fn ResponseInit::set_status_text_ffi(
   value : @js.JsValue,
-  status_text : @js.JsValue
+  status_text : @js.JsValue,
 ) -> @js.JsValue = "peter-jerry-ye:worker/response_init" "set_status_text"
 
 ///|
-pub fn set_status_text_js(
+#as_free_fn
+pub fn ResponseInit::set_status_text_js(
   self : ResponseInit,
-  status_text : @js.JsString
+  status_text : @js.JsString,
 ) -> ResponseInit {
   ResponseInit::set_status_text_ffi(
     self |> @js.to_js_value,
@@ -116,9 +123,10 @@ pub fn set_status_text_js(
 }
 
 ///|
-pub fn set_status_text(
+#as_free_fn
+pub fn ResponseInit::set_status_text(
   self : ResponseInit,
-  status_text : String
+  status_text : String,
 ) -> ResponseInit {
   self.set_status_text_js(@js.JsString::from_string(status_text))
 }

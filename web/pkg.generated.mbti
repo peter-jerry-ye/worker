@@ -1,0 +1,83 @@
+// Generated file, DON'T EDIT IT
+package "peter-jerry-ye/worker/web"
+
+import {
+  "peter-jerry-ye/worker/js",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+type Headers
+pub fn Headers::get(Self, String) -> String?
+pub fn Headers::get_js(Self, @js.JsString) -> @js.Nullable[@js.JsString]
+pub fn Headers::has(Self, String) -> Bool
+pub impl @js.FromJsValue for Headers
+pub impl @js.ToJsValue for Headers
+
+type Request
+#as_free_fn
+pub fn Request::body_used(Self) -> Bool
+#as_free_fn
+pub fn Request::body_used_js(Self) -> Bool
+#as_free_fn
+pub fn Request::headers(Self) -> Headers
+#alias(method)
+#as_free_fn(method)
+pub fn Request::http_method(Self) -> String
+#as_free_fn
+pub fn Request::method_js(Self) -> @js.JsString
+#as_free_fn
+pub fn Request::text(Self) -> @js.Promise[@js.JsString]
+#as_free_fn
+pub fn Request::text_js(Self) -> @js.Promise[@js.JsString]
+#as_free_fn
+pub fn Request::url(Self) -> String
+#as_free_fn
+pub fn Request::url_js(Self) -> @js.JsString
+pub impl @js.FromJsValue for Request
+pub impl @js.ToJsValue for Request
+
+type Response
+pub fn Response::make() -> Self
+pub fn Response::make_with_string(String, ResponseInit) -> Self
+pub fn Response::make_with_string_js(@js.JsString, ResponseInit) -> Self
+pub impl @js.FromJsValue for Response
+pub impl @js.ToJsValue for Response
+
+type ResponseInit
+pub fn ResponseInit::make() -> Self
+#as_free_fn
+pub fn ResponseInit::set_status(Self, Int32) -> Self
+#as_free_fn
+pub fn ResponseInit::set_status_text(Self, String) -> Self
+pub fn ResponseInit::set_status_text_ffi(@js.JsValue, @js.JsValue) -> @js.JsValue
+#as_free_fn
+pub fn ResponseInit::set_status_text_js(Self, @js.JsString) -> Self
+pub impl @js.FromJsValue for ResponseInit
+pub impl @js.ToJsValue for ResponseInit
+
+type URL
+pub fn URL::make(String) -> Self
+pub fn URL::make_js(@js.JsString) -> Self
+#as_free_fn
+pub fn URL::pathname(Self) -> String
+#as_free_fn
+pub fn URL::pathname_js(Self) -> @js.JsString
+#as_free_fn
+pub fn URL::searchParams(Self) -> URLSearchParams
+pub impl @js.FromJsValue for URL
+pub impl @js.ToJsValue for URL
+
+type URLSearchParams
+pub fn URLSearchParams::get(Self, String) -> String?
+pub fn URLSearchParams::has(Self, String) -> Bool
+pub fn URLSearchParams::has_js(Self, @js.JsString) -> Bool
+pub impl @js.FromJsValue for URLSearchParams
+pub impl @js.ToJsValue for URLSearchParams
+
+// Type aliases
+
+// Traits

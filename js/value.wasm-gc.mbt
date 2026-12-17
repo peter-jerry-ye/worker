@@ -13,16 +13,17 @@
 //  limitations under the License.
 
 ///|
-pub extern type JsValue
+#external
+pub type JsValue
 
 ///|
 pub(open) trait ToJsValue {
-  to_js_value(Self) -> JsValue
+  fn to_js_value(Self) -> JsValue
 }
 
 ///|
 pub(open) trait FromJsValue {
-  from_js_value(JsValue) -> Self
+  fn from_js_value(JsValue) -> Self
 }
 
 ///|
@@ -36,12 +37,12 @@ pub fn[T : FromJsValue] from_js_value(value : JsValue) -> T {
 }
 
 ///|
-pub impl ToJsValue for Unit with to_js_value(_unit) {
+pub impl ToJsValue for Unit with fn to_js_value(_unit) {
   JsValue::null()
 }
 
 ///|
-pub impl FromJsValue for Unit with from_js_value(_unit) {
+pub impl FromJsValue for Unit with fn from_js_value(_unit) {
   () // Unit is represented as an empty tuple
 }
 
@@ -52,28 +53,28 @@ fn bool_to_js(value : Bool) -> JsValue = "peter-jerry-ye:worker/js" "identity"
 fn js_to_bool(value : JsValue) -> Bool = "peter-jerry-ye:worker/js" "identity"
 
 ///|
-pub impl ToJsValue for Bool with to_js_value(value) {
+pub impl ToJsValue for Bool with fn to_js_value(value) {
   bool_to_js(value)
 }
 
 ///|
-pub impl FromJsValue for Bool with from_js_value(value) {
+pub impl FromJsValue for Bool with fn from_js_value(value) {
   js_to_bool(value)
 }
 
 ///|
-fn int_to_js(value : Int) -> JsValue = "peter-jerry-ye:worker/js" "identity"
+fn int_to_js(value : Int32) -> JsValue = "peter-jerry-ye:worker/js" "identity"
 
 ///|
-fn js_to_int(value : JsValue) -> Int = "peter-jerry-ye:worker/js" "identity"
+fn js_to_int(value : JsValue) -> Int32 = "peter-jerry-ye:worker/js" "identity"
 
 ///|
-pub impl ToJsValue for Int with to_js_value(value) {
+pub impl ToJsValue for Int32 with fn to_js_value(value) {
   int_to_js(value)
 }
 
 ///|
-pub impl FromJsValue for Int with from_js_value(value) {
+pub impl FromJsValue for Int32 with fn from_js_value(value) {
   js_to_int(value)
 }
 
@@ -84,45 +85,52 @@ fn double_to_js(value : Double) -> JsValue = "peter-jerry-ye:worker/js" "identit
 fn js_to_double(value : JsValue) -> Double = "peter-jerry-ye:worker/js" "identity"
 
 ///|
-pub impl ToJsValue for Double with to_js_value(value) {
+pub impl ToJsValue for Double with fn to_js_value(value) {
   double_to_js(value)
 }
 
 ///|
-pub impl FromJsValue for Double with from_js_value(value) {
+pub impl FromJsValue for Double with fn from_js_value(value) {
   js_to_double(value)
 }
 
 ///|
-pub impl ToJsValue for JsValue with to_js_value(value) {
+pub impl ToJsValue for JsValue with fn to_js_value(value) {
   value
 }
 
 ///|
-pub impl FromJsValue for JsValue with from_js_value(value) {
+pub impl FromJsValue for JsValue with fn from_js_value(value) {
   value
 }
 
 ///|
-pub fn is_bool(self : JsValue) -> Bool = "peter-jerry-ye:worker/js" "is_bool"
+#as_free_fn
+pub fn JsValue::is_bool(self : JsValue) -> Bool = "peter-jerry-ye:worker/js" "is_bool"
 
 ///|
-pub fn is_null(self : JsValue) -> Bool = "peter-jerry-ye:worker/js" "is_null"
+#as_free_fn
+pub fn JsValue::is_null(self : JsValue) -> Bool = "peter-jerry-ye:worker/js" "is_null"
 
 ///|
-pub fn is_undefined(self : JsValue) -> Bool = "peter-jerry-ye:worker/js" "is_undefined"
+#as_free_fn
+pub fn JsValue::is_undefined(self : JsValue) -> Bool = "peter-jerry-ye:worker/js" "is_undefined"
 
 ///|
-pub fn is_number(self : JsValue) -> Bool = "peter-jerry-ye:worker/js" "is_number"
+#as_free_fn
+pub fn JsValue::is_number(self : JsValue) -> Bool = "peter-jerry-ye:worker/js" "is_number"
 
 ///|
-pub fn is_string(self : JsValue) -> Bool = "peter-jerry-ye:worker/js" "is_string"
+#as_free_fn
+pub fn JsValue::is_string(self : JsValue) -> Bool = "peter-jerry-ye:worker/js" "is_string"
 
 ///|
-pub fn is_object(self : JsValue) -> Bool = "peter-jerry-ye:worker/js" "is_object"
+#as_free_fn
+pub fn JsValue::is_object(self : JsValue) -> Bool = "peter-jerry-ye:worker/js" "is_object"
 
 ///|
-pub fn is_symbol(self : JsValue) -> Bool = "peter-jerry-ye:worker/js" "is_symbol"
+#as_free_fn
+pub fn JsValue::is_symbol(self : JsValue) -> Bool = "peter-jerry-ye:worker/js" "is_symbol"
 
 ///|
 fn get_globalThis() -> JsValue = "peter-jerry-ye:worker/js" "globalThis"
@@ -130,55 +138,76 @@ fn get_globalThis() -> JsValue = "peter-jerry-ye:worker/js" "globalThis"
 ///|
 pub let globalThis : JsValue = get_globalThis()
 
-///| https://tc39.es/ecma262/#sec-object-type
-fn get_ffi(self : JsValue, key : JsValue) -> JsValue = "peter-jerry-ye:worker/js" "get"
+///|
+/// https://tc39.es/ecma262/#sec-object-type
+fn JsValue::get_ffi(self : JsValue, key : JsValue) -> JsValue = "peter-jerry-ye:worker/js" "get"
 
 ///|
-pub fn[T : FromJsValue] get_with_string_js(self : JsValue, key : JsString) -> T {
+#as_free_fn
+pub fn[T : FromJsValue] JsValue::get_with_string_js(
+  self : JsValue,
+  key : JsString,
+) -> T {
   self.get_ffi(key |> to_js_value) |> from_js_value
 }
 
 ///|
-pub fn[T : FromJsValue] get_with_string(self : JsValue, key : String) -> T {
+#as_free_fn
+pub fn[T : FromJsValue] JsValue::get_with_string(
+  self : JsValue,
+  key : String,
+) -> T {
   self.get_with_string_js(JsString::from_string(key))
 }
 
 ///|
-pub fn[T : FromJsValue] get_with_symbol(self : JsValue, key : JS_Symbol) -> T {
+#as_free_fn
+pub fn[T : FromJsValue] JsValue::get_with_symbol(
+  self : JsValue,
+  key : JS_Symbol,
+) -> T {
   self.get_ffi(key |> to_js_value) |> from_js_value
 }
 
 ///|
-pub fn[T : FromJsValue] get_with_index(self : JsValue, index : Int) -> T {
+#as_free_fn
+pub fn[T : FromJsValue] JsValue::get_with_index(
+  self : JsValue,
+  index : Int32,
+) -> T {
   self.get_ffi(index |> to_js_value) |> from_js_value
 }
 
-///| https://tc39.es/ecma262/#sec-object-type
-fn set_ffi(self : JsValue, key : JsValue, value : JsValue) = "peter-jerry-ye:worker/js" "set"
+///|
+/// https://tc39.es/ecma262/#sec-object-type
+fn JsValue::set_ffi(self : JsValue, key : JsValue, value : JsValue) = "peter-jerry-ye:worker/js" "set"
 
 ///|
-pub fn[T : ToJsValue] set_with_string(
+#as_free_fn
+pub fn[T : ToJsValue] JsValue::set_with_string(
   self : JsValue,
   key : JsString,
-  value : T
+  value : T,
 ) -> Unit {
   self.set_ffi(key |> to_js_value, value |> to_js_value)
 }
 
 ///|
-pub fn[T : ToJsValue] set_with_symbol(
+#as_free_fn
+pub fn[T : ToJsValue] JsValue::set_with_symbol(
   self : JsValue,
   key : JS_Symbol,
-  value : T
+  value : T,
 ) -> Unit {
   self.set_ffi(key |> to_js_value, value |> to_js_value)
 }
 
 ///|
-pub fn[T : ToJsValue] set_with_index(
+#as_free_fn
+pub fn[T : ToJsValue] JsValue::set_with_index(
   self : JsValue,
-  index : Int,
-  value : T
+  index : Int32,
+  value : T,
 ) -> Unit {
   self.set_ffi(index |> to_js_value, value |> to_js_value)
 }
@@ -193,14 +222,14 @@ pub fn JsValue::undefined() -> JsValue = "peter-jerry-ye:worker/js" "undefined"
 fn JsValue::apply_ffi(
   self : JsValue,
   this : JsValue,
-  args : JsValue
+  args : JsValue,
 ) -> JsValue = "peter-jerry-ye:worker/js" "apply"
 
 ///|
-pub fn[This : ToJsValue, Arg : ToJsValue, Result : FromJsValue] JsValue::apply_js(
+pub fn[This : ToJsValue, Arg, Result : FromJsValue] JsValue::apply_js(
   self : JsValue,
   this : This,
-  args : JsArray[Arg]
+  args : JsArray[Arg],
 ) -> Result {
   self.apply_ffi(this |> to_js_value, args |> to_js_value) |> from_js_value
 }
@@ -209,7 +238,7 @@ pub fn[This : ToJsValue, Arg : ToJsValue, Result : FromJsValue] JsValue::apply_j
 pub fn[This : ToJsValue, Arg : ToJsValue, Result : FromJsValue] JsValue::apply(
   self : JsValue,
   this : This,
-  args : Array[Arg]
+  args : Array[Arg],
 ) -> Result {
   self.apply_js(this, JsArray::from_array(args))
 }

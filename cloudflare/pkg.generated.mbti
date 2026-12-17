@@ -1,0 +1,92 @@
+// Generated file, DON'T EDIT IT
+package "peter-jerry-ye/worker/cloudflare"
+
+import {
+  "peter-jerry-ye/worker/js",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+type D1Database
+#as_free_fn
+pub fn D1Database::prepare(Self, String) -> D1PreparedStatement
+#as_free_fn
+pub fn D1Database::prepare_js(Self, @js.JsString) -> D1PreparedStatement
+pub impl @js.FromJsValue for D1Database
+pub impl @js.ToJsValue for D1Database
+
+type D1Meta
+pub impl @js.FromJsValue for D1Meta
+pub impl @js.ToJsValue for D1Meta
+
+type D1PreparedStatement
+#as_free_fn
+pub fn D1PreparedStatement::all(Self) -> @js.Promise[D1ResultRecord]
+#as_free_fn
+pub fn D1PreparedStatement::all_js(Self) -> @js.Promise[D1ResultRecord]
+#as_free_fn
+pub fn D1PreparedStatement::bind(Self, Array[@js.JsValue]) -> Self
+#as_free_fn
+pub fn D1PreparedStatement::bind_js(Self, @js.JsArray[@js.JsValue]) -> Self
+#as_free_fn
+pub fn D1PreparedStatement::first(Self) -> @js.Promise[@js.Nullable[@js.Record]]
+#as_free_fn
+pub fn D1PreparedStatement::first_at(Self, String) -> @js.Promise[@js.JsValue]
+#as_free_fn
+pub fn D1PreparedStatement::first_at_js(Self, @js.JsString) -> @js.Promise[@js.JsValue]
+#as_free_fn
+pub fn D1PreparedStatement::first_js(Self) -> @js.Promise[@js.Nullable[@js.Record]]
+#as_free_fn
+pub fn D1PreparedStatement::run(Self) -> @js.Promise[D1Response]
+#as_free_fn
+pub fn D1PreparedStatement::run_js(Self) -> @js.Promise[D1Response]
+pub impl @js.FromJsValue for D1PreparedStatement
+pub impl @js.ToJsValue for D1PreparedStatement
+
+type D1Response
+pub fn D1Response::error(Self) -> @js.JsValue
+pub fn D1Response::meta(Self) -> D1Meta
+pub fn D1Response::success(Self) -> Bool
+pub impl @js.FromJsValue for D1Response
+pub impl @js.ToJsValue for D1Response
+
+type D1ResultRecord
+pub fn D1ResultRecord::error(Self) -> @js.JsValue
+pub fn D1ResultRecord::meta(Self) -> D1Meta
+#as_free_fn
+pub fn D1ResultRecord::results(Self) -> Array[@js.Record]
+#as_free_fn
+pub fn D1ResultRecord::results_js(Self) -> @js.JsArray[@js.Record]
+pub fn D1ResultRecord::success(Self) -> Bool
+pub impl @js.FromJsValue for D1ResultRecord
+pub impl @js.ToJsValue for D1ResultRecord
+
+type Env
+#as_free_fn
+pub fn Env::d1(Self, String) -> D1Database
+#as_free_fn
+pub fn Env::d1_js(Self, @js.JsString) -> D1Database
+#as_free_fn
+pub fn Env::kv(Self, String) -> KVNamespace
+pub fn Env::kv_js(Self, @js.JsString) -> KVNamespace
+pub impl @js.FromJsValue for Env
+pub impl @js.ToJsValue for Env
+
+type KVNamespace
+#as_free_fn
+pub fn KVNamespace::get_string(Self, String) -> @js.Promise[@js.Nullable[@js.JsString]]
+#as_free_fn
+pub fn KVNamespace::get_string_js(Self, @js.JsString) -> @js.Promise[@js.Nullable[@js.JsString]]
+#as_free_fn
+pub fn KVNamespace::put_string(Self, String, String) -> @js.Promise[Unit]
+#as_free_fn
+pub fn KVNamespace::put_string_js(Self, @js.JsString, @js.JsString) -> @js.Promise[Unit]
+pub impl @js.FromJsValue for KVNamespace
+pub impl @js.ToJsValue for KVNamespace
+
+// Type aliases
+
+// Traits

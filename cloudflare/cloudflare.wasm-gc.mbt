@@ -13,16 +13,16 @@
 //  limitations under the License.
 
 ///|
-type Env @js.JsValue
+struct Env(@js.JsValue)
 
 ///|
-pub impl @js.FromJsValue for Env with from_js_value(value : @js.JsValue) -> Env {
+pub impl @js.FromJsValue for Env with fn from_js_value(value : @js.JsValue) -> Env {
   Env(value)
 }
 
 ///|
-pub impl @js.ToJsValue for Env with to_js_value(value : Env) -> @js.JsValue {
-  value._
+pub impl @js.ToJsValue for Env with fn to_js_value(value : Env) -> @js.JsValue {
+  value.0
 }
 
 ///|
@@ -35,7 +35,8 @@ pub fn Env::kv_js(self : Env, binding : @js.JsString) -> KVNamespace {
 }
 
 ///|
-pub fn kv(self : Env, binding : String) -> KVNamespace {
+#as_free_fn
+pub fn Env::kv(self : Env, binding : String) -> KVNamespace {
   self.kv_js(@js.JsString::from_string(binding))
 }
 
@@ -43,41 +44,46 @@ pub fn kv(self : Env, binding : String) -> KVNamespace {
 fn Env::d1_ffi(self : @js.JsValue, binding : @js.JsValue) -> @js.JsValue = "peter-jerry-ye:worker/cloudflare" "env_get"
 
 ///|
-pub fn d1_js(self : Env, binding : @js.JsString) -> D1Database {
+#as_free_fn
+pub fn Env::d1_js(self : Env, binding : @js.JsString) -> D1Database {
   Env::d1_ffi(self |> @js.to_js_value, binding |> @js.to_js_value)
   |> @js.from_js_value
 }
 
 ///|
-pub fn d1(self : Env, binding : String) -> D1Database {
+#as_free_fn
+pub fn Env::d1(self : Env, binding : String) -> D1Database {
   self.d1_js(@js.JsString::from_string(binding))
 }
 
 ///|
-type KVNamespace @js.JsValue
+struct KVNamespace(@js.JsValue)
 
 ///|
-pub impl @js.FromJsValue for KVNamespace with from_js_value(value : @js.JsValue) -> KVNamespace {
+pub impl @js.FromJsValue for KVNamespace with fn from_js_value(
+  value : @js.JsValue,
+) -> KVNamespace {
   KVNamespace(value)
 }
 
 ///|
-pub impl @js.ToJsValue for KVNamespace with to_js_value(value : KVNamespace) -> @js.JsValue {
-  value._
+pub impl @js.ToJsValue for KVNamespace with fn to_js_value(value : KVNamespace) -> @js.JsValue {
+  value.0
 }
 
 ///|
 fn KVNamespace::put_string_ffi(
   self : @js.JsValue,
   key : @js.JsValue,
-  value : @js.JsValue
+  value : @js.JsValue,
 ) -> @js.JsValue = "peter-jerry-ye:worker/cloudflare" "kvnamespace_put_string"
 
 ///|
-pub fn put_string_js(
+#as_free_fn
+pub fn KVNamespace::put_string_js(
   self : KVNamespace,
   key : @js.JsString,
-  value : @js.JsString
+  value : @js.JsString,
 ) -> @js.Promise[Unit] {
   KVNamespace::put_string_ffi(
     self |> @js.to_js_value,
@@ -88,10 +94,11 @@ pub fn put_string_js(
 }
 
 ///|
-pub fn put_string(
+#as_free_fn
+pub fn KVNamespace::put_string(
   self : KVNamespace,
   key : String,
-  value : String
+  value : String,
 ) -> @js.Promise[Unit] {
   self.put_string_js(
     @js.JsString::from_string(key),
@@ -102,86 +109,96 @@ pub fn put_string(
 ///|
 fn KVNamespace::get_string_ffi(
   self : @js.JsValue,
-  key : @js.JsValue
+  key : @js.JsValue,
 ) -> @js.JsValue = "peter-jerry-ye:worker/cloudflare" "kvnamespace_get_string"
 
 ///|
-pub fn get_string_js(
+#as_free_fn
+pub fn KVNamespace::get_string_js(
   self : KVNamespace,
-  key : @js.JsString
+  key : @js.JsString,
 ) -> @js.Promise[@js.Nullable[@js.JsString]] {
   KVNamespace::get_string_ffi(self |> @js.to_js_value, key |> @js.to_js_value)
   |> @js.from_js_value
 }
 
 ///|
-pub fn get_string(
+#as_free_fn
+pub fn KVNamespace::get_string(
   self : KVNamespace,
-  key : String
+  key : String,
 ) -> @js.Promise[@js.Nullable[@js.JsString]] {
   self.get_string_js(@js.JsString::from_string(key))
 }
 
 ///|
-type D1Database @js.JsValue
+struct D1Database(@js.JsValue)
 
 ///|
-pub impl @js.FromJsValue for D1Database with from_js_value(value : @js.JsValue) -> D1Database {
+pub impl @js.FromJsValue for D1Database with fn from_js_value(
+  value : @js.JsValue,
+) -> D1Database {
   D1Database(value)
 }
 
 ///|
-pub impl @js.ToJsValue for D1Database with to_js_value(value : D1Database) -> @js.JsValue {
-  value._
+pub impl @js.ToJsValue for D1Database with fn to_js_value(value : D1Database) -> @js.JsValue {
+  value.0
 }
 
 ///|
 fn D1Database::prepare_ffi(
   self : @js.JsValue,
-  query : @js.JsValue
+  query : @js.JsValue,
 ) -> @js.JsValue = "peter-jerry-ye:worker/cloudflare" "d1_prepare"
 
 ///|
-pub fn prepare_js(
+#as_free_fn
+pub fn D1Database::prepare_js(
   self : D1Database,
-  query : @js.JsString
+  query : @js.JsString,
 ) -> D1PreparedStatement {
   D1Database::prepare_ffi(self |> @js.to_js_value, query |> @js.to_js_value)
   |> @js.from_js_value
 }
 
 ///|
-pub fn prepare(self : D1Database, query : String) -> D1PreparedStatement {
+#as_free_fn
+pub fn D1Database::prepare(
+  self : D1Database,
+  query : String,
+) -> D1PreparedStatement {
   self.prepare_js(@js.JsString::from_string(query))
 }
 
 ///|
-type D1PreparedStatement @js.JsValue
+struct D1PreparedStatement(@js.JsValue)
 
 ///|
-pub impl @js.FromJsValue for D1PreparedStatement with from_js_value(
-  value : @js.JsValue
+pub impl @js.FromJsValue for D1PreparedStatement with fn from_js_value(
+  value : @js.JsValue,
 ) -> D1PreparedStatement {
   D1PreparedStatement(value)
 }
 
 ///|
-pub impl @js.ToJsValue for D1PreparedStatement with to_js_value(
-  value : D1PreparedStatement
+pub impl @js.ToJsValue for D1PreparedStatement with fn to_js_value(
+  value : D1PreparedStatement,
 ) -> @js.JsValue {
-  value._
+  value.0
 }
 
 ///|
 fn D1PreparedStatement::bind_ffi(
   self : @js.JsValue,
-  values : @js.JsValue
+  values : @js.JsValue,
 ) -> @js.JsValue = "peter-jerry-ye:worker/cloudflare" "d1_prepared_statement_bind"
 
 ///|
-pub fn bind_js(
+#as_free_fn
+pub fn D1PreparedStatement::bind_js(
   self : D1PreparedStatement,
-  values : @js.JsArray[@js.JsValue]
+  values : @js.JsArray[@js.JsValue],
 ) -> D1PreparedStatement {
   D1PreparedStatement::bind_ffi(
     self |> @js.to_js_value,
@@ -191,9 +208,10 @@ pub fn bind_js(
 }
 
 ///|
-pub fn bind(
+#as_free_fn
+pub fn D1PreparedStatement::bind(
   self : D1PreparedStatement,
-  values : Array[@js.JsValue]
+  values : Array[@js.JsValue],
 ) -> D1PreparedStatement {
   self.bind_js(values |> @js.JsArray::from_array)
 }
@@ -201,13 +219,14 @@ pub fn bind(
 ///|
 fn D1PreparedStatement::first_at_ffi(
   self : @js.JsValue,
-  colName : @js.JsValue
+  colName : @js.JsValue,
 ) -> @js.JsValue = "peter-jerry-ye:worker/cloudflare" "d1_prepared_statement_first_at"
 
 ///|
-pub fn first_at_js(
+#as_free_fn
+pub fn D1PreparedStatement::first_at_js(
   self : D1PreparedStatement,
-  colName : @js.JsString
+  colName : @js.JsString,
 ) -> @js.Promise[@js.JsValue] {
   D1PreparedStatement::first_at_ffi(
     self |> @js.to_js_value,
@@ -217,9 +236,10 @@ pub fn first_at_js(
 }
 
 ///|
-pub fn first_at(
+#as_free_fn
+pub fn D1PreparedStatement::first_at(
   self : D1PreparedStatement,
-  colName : String
+  colName : String,
 ) -> @js.Promise[@js.JsValue] {
   self.first_at_js(@js.JsString::from_string(colName))
 }
@@ -228,15 +248,17 @@ pub fn first_at(
 fn D1PreparedStatement::first_ffi(self : @js.JsValue) -> @js.JsValue = "peter-jerry-ye:worker/cloudflare" "d1_prepared_statement_first"
 
 ///|
-pub fn first_js(
-  self : D1PreparedStatement
+#as_free_fn
+pub fn D1PreparedStatement::first_js(
+  self : D1PreparedStatement,
 ) -> @js.Promise[@js.Nullable[@js.Record]] {
   D1PreparedStatement::first_ffi(self |> @js.to_js_value) |> @js.from_js_value
 }
 
 ///|
-pub fn first(
-  self : D1PreparedStatement
+#as_free_fn
+pub fn D1PreparedStatement::first(
+  self : D1PreparedStatement,
 ) -> @js.Promise[@js.Nullable[@js.Record]] {
   self.first_js()
 }
@@ -245,12 +267,18 @@ pub fn first(
 fn D1PreparedStatement::run_ffi(self : @js.JsValue) -> @js.JsValue = "peter-jerry-ye:worker/cloudflare" "d1_prepared_statement_run"
 
 ///|
-pub fn run_js(self : D1PreparedStatement) -> @js.Promise[D1Response] {
+#as_free_fn
+pub fn D1PreparedStatement::run_js(
+  self : D1PreparedStatement,
+) -> @js.Promise[D1Response] {
   D1PreparedStatement::run_ffi(self |> @js.to_js_value) |> @js.from_js_value
 }
 
 ///|
-pub fn run(self : D1PreparedStatement) -> @js.Promise[D1Response] {
+#as_free_fn
+pub fn D1PreparedStatement::run(
+  self : D1PreparedStatement,
+) -> @js.Promise[D1Response] {
   self.run_js()
 }
 
@@ -258,26 +286,32 @@ pub fn run(self : D1PreparedStatement) -> @js.Promise[D1Response] {
 fn D1PreparedStatement::all_ffi(self : @js.JsValue) -> @js.JsValue = "peter-jerry-ye:worker/cloudflare" "d1_prepared_statement_all"
 
 ///|
-pub fn all_js(self : D1PreparedStatement) -> @js.Promise[D1ResultRecord] {
+#as_free_fn
+pub fn D1PreparedStatement::all_js(
+  self : D1PreparedStatement,
+) -> @js.Promise[D1ResultRecord] {
   D1PreparedStatement::all_ffi(self |> @js.to_js_value) |> @js.from_js_value
 }
 
 ///|
-pub fn all(self : D1PreparedStatement) -> @js.Promise[D1ResultRecord] {
+#as_free_fn
+pub fn D1PreparedStatement::all(
+  self : D1PreparedStatement,
+) -> @js.Promise[D1ResultRecord] {
   self.all_js()
 }
 
 ///|
-type D1Response @js.JsValue
+struct D1Response(@js.JsValue)
 
 ///|
-pub impl @js.FromJsValue for D1Response with from_js_value(val : @js.JsValue) -> D1Response {
+pub impl @js.FromJsValue for D1Response with fn from_js_value(val : @js.JsValue) -> D1Response {
   D1Response(val)
 }
 
 ///|
-pub impl @js.ToJsValue for D1Response with to_js_value(val : D1Response) -> @js.JsValue {
-  val._
+pub impl @js.ToJsValue for D1Response with fn to_js_value(val : D1Response) -> @js.JsValue {
+  val.0
 }
 
 ///|
@@ -305,43 +339,49 @@ pub fn D1Response::error(self : D1Response) -> @js.JsValue {
 }
 
 ///|
-type D1Meta @js.JsValue
+struct D1Meta(@js.JsValue)
 
 ///|
-pub impl @js.FromJsValue for D1Meta with from_js_value(val : @js.JsValue) -> D1Meta {
+pub impl @js.FromJsValue for D1Meta with fn from_js_value(val : @js.JsValue) -> D1Meta {
   D1Meta(val)
 }
 
 ///|
-pub impl @js.ToJsValue for D1Meta with to_js_value(val : D1Meta) -> @js.JsValue {
-  val._
+pub impl @js.ToJsValue for D1Meta with fn to_js_value(val : D1Meta) -> @js.JsValue {
+  val.0
 }
 
 ///|
-type D1ResultRecord @js.JsValue
+struct D1ResultRecord(@js.JsValue)
 
 ///|
-pub impl @js.FromJsValue for D1ResultRecord with from_js_value(
-  val : @js.JsValue
+pub impl @js.FromJsValue for D1ResultRecord with fn from_js_value(
+  val : @js.JsValue,
 ) -> D1ResultRecord {
   D1ResultRecord(val)
 }
 
 ///|
-pub impl @js.ToJsValue for D1ResultRecord with to_js_value(val : D1ResultRecord) -> @js.JsValue {
-  val._
+pub impl @js.ToJsValue for D1ResultRecord with fn to_js_value(
+  val : D1ResultRecord,
+) -> @js.JsValue {
+  val.0
 }
 
 ///|
 fn D1ResultRecord::results_ffi(self : @js.JsValue) -> @js.JsValue = "peter-jerry-ye:worker/cloudflare" "d1_result_results"
 
 ///|
-pub fn results_js(self : D1ResultRecord) -> @js.JsArray[@js.Record] {
+#as_free_fn
+pub fn D1ResultRecord::results_js(
+  self : D1ResultRecord,
+) -> @js.JsArray[@js.Record] {
   D1ResultRecord::results_ffi(self |> @js.to_js_value) |> @js.from_js_value
 }
 
 ///|
-pub fn results(self : D1ResultRecord) -> Array[@js.Record] {
+#as_free_fn
+pub fn D1ResultRecord::results(self : D1ResultRecord) -> Array[@js.Record] {
   self.results_js().to_array()
 }
 
