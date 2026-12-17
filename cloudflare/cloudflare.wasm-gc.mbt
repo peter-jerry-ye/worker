@@ -386,25 +386,16 @@ pub fn D1ResultRecord::results(self : D1ResultRecord) -> Array[@js.Record] {
 }
 
 ///|
-fn D1ResultRecord::success_ffi(self : @js.JsValue) -> @js.JsValue = "peter-jerry-ye:worker/cloudflare" "d1_result_success"
-
-///|
 pub fn D1ResultRecord::success(self : D1ResultRecord) -> Bool {
-  D1ResultRecord::success_ffi(self |> @js.to_js_value) |> @js.from_js_value
+  D1Response(self.0).success()
 }
-
-///|
-fn D1ResultRecord::meta_ffi(self : @js.JsValue) -> @js.JsValue = "peter-jerry-ye:worker/cloudflare" "d1_result_meta"
 
 ///|
 pub fn D1ResultRecord::meta(self : D1ResultRecord) -> D1Meta {
-  D1ResultRecord::meta_ffi(self |> @js.to_js_value) |> @js.from_js_value
+  D1Response(self.0).meta()
 }
 
 ///|
-fn D1ResultRecord::error_ffi(self : @js.JsValue) -> @js.JsValue = "peter-jerry-ye:worker/cloudflare" "d1_result_error"
-
-///|
 pub fn D1ResultRecord::error(self : D1ResultRecord) -> @js.JsValue {
-  D1ResultRecord::error_ffi(self |> @js.to_js_value)
+  D1Response(self.0).error()
 }

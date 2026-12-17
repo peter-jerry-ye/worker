@@ -33,6 +33,14 @@ export const [log, flush] = (() => {
 
 /** WebAssembly.Imports */
 export default {
+    /** @type {Record<`is_${string}`, (value: unknown) => boolean> & {
+     * identity: <T>(value: T) => T,
+     * get: (obj: Record<PropertyKey, unknown>, key: PropertyKey) => unknown,
+     * set: (obj: Record<PropertyKey, unknown>, key: PropertyKey, value: unknown) => unknown,
+     * apply: (fn: (...args: unknown[]) => unknown, ctx: unknown, args: unknown[]) => unknown,
+     * symbol: (description?: string | number) => symbol,
+     * null: () => null, undefined: () => undefined, globalThis: () => typeof globalThis
+     * }} */
     "peter-jerry-ye:worker/js": {
         is_null: (n) => Object.is(n, null),
         is_undefined: (n) => Object.is(n, undefined),
@@ -46,7 +54,6 @@ export default {
         get: (object, key) => object[key],
         set: (object, key, value) => object[key] = value,
         apply: (func, thisArg, args) => func.apply(thisArg, args),
-        /** @type {(descriptor: string | number | undefined) => Symbol} */
         symbol: (descriptor) => Symbol(descriptor),
         null: () => null,
         undefined: () => undefined,
@@ -74,12 +81,12 @@ export default {
     "peter-jerry-ye:worker/promise": {
         /** @type {<T, T2>(p: Promise<T>, f: (v: T) => Promise<T2> | T2) => Promise<T2>} */
         then: (p, f) => p.then(f),
-        resolve: (value) => Promise.resolve(value),
+        resolve: (/** @type {unknown} */ value) => Promise.resolve(value),
     },
     "peter-jerry-ye:worker/null": {
         /** @type {<T>(n: T | null) => Boolean} */
         is_null: (n) => Object.is(n, null),
-        /** @type {<T>(n: T | null) => T} */
+        /** @type {<T>(n: T | null) => T | null} */
         get: (n) => n
     },
     "peter-jerry-ye:worker/iterator": {
@@ -89,6 +96,7 @@ export default {
         value: (result) => result.value,
     },
     "moonbit:ffi": {
+        /** @type {(fn: (env: unknown, ...args: unknown[]) => unknown, env: unknown) => (...args: unknown[]) => unknown} */
         "make_closure": (funcref, closure) => funcref.bind(null, closure)
     }
 }

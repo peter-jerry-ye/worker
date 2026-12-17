@@ -34,13 +34,15 @@ import module from '../_build/wasm-gc/release/build/lib/lib.wasm';
 import js_ffi, { flush } from '../web/import.mjs';
 import cf_ffi from '../cloudflare/import.mjs';
 const instance = await WebAssembly.instantiate(module, { ...js_ffi, ...cf_ffi });
-const { fetch: wasm_main } = instance.exports as { fetch: (req: Request, env: Env) => Response };
+const { fetch: wasm_main } = instance.exports as { fetch: (req: Request, env: Env) => Promise<Response> };
 
 export default {
 	async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
 		// Wasm-gc Backend
-		const response = wasm_main(request, env);
-		flush();
-		return response;
+		try {
+			return await wasm_main(request, env);
+		} finally {
+			flush();
+		}
 	}
 };
