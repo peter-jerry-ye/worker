@@ -16,7 +16,7 @@
 
 /** @type {WebAssembly.Imports} */
 export default {
-    "peter-jerry-ye:worker/cloudflare": {
+    "moonbit-community:worker/cloudflare": {
         /** @type {(env: any, binding: String) => KVNamespace | D1Database} */
         "env_get": (env, binding) => env[binding],
         /** @type {(kv: KVNamespace, key: String) => Promise<string | null>} */

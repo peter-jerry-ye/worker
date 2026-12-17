@@ -16,13 +16,13 @@
 struct JsArray[_](JsValue)
 
 ///|
-fn JsArray::new_ffi() -> JsValue = "peter-jerry-ye:worker/array" "new"
+fn JsArray::new_ffi() -> JsValue = "moonbit-community:worker/array" "new"
 
 ///|
-fn JsArray::push_ffi(array : JsValue, value : JsValue) = "peter-jerry-ye:worker/array" "push"
+fn JsArray::push_ffi(array : JsValue, value : JsValue) = "moonbit-community:worker/array" "push"
 
 ///|
-fn JsArray::length_ffi(self : JsValue) -> Int32 = "peter-jerry-ye:worker/array" "length"
+fn JsArray::length_ffi(self : JsValue) -> Int32 = "moonbit-community:worker/array" "length"
 
 ///|
 pub impl[T] FromJsValue for JsArray[T] with fn from_js_value(value : JsValue) -> JsArray[

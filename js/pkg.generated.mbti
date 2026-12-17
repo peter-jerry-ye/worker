@@ -1,5 +1,5 @@
 // Generated file, DON'T EDIT IT
-package "peter-jerry-ye/worker/js"
+package "moonbit-community/worker/js"
 
 // Values
 pub fn[T : FromJsValue] from_js_value(JsValue) -> T

@@ -29,7 +29,7 @@ pub impl @js.ToJsValue for Response with fn to_js_value(value : Response) -> @js
 fn Response::make_with_string_ffi(
   body : @js.JsValue,
   init : @js.JsValue,
-) -> @js.JsValue = "peter-jerry-ye:worker/response" "make_with_string"
+) -> @js.JsValue = "moonbit-community:worker/response" "make_with_string"
 
 ///|
 pub fn Response::make_with_string_js(
@@ -52,7 +52,7 @@ pub fn Response::make_with_string(
 }
 
 ///|
-fn Response::make_ffi() -> @js.JsValue = "peter-jerry-ye:worker/response" "make"
+fn Response::make_ffi() -> @js.JsValue = "moonbit-community:worker/response" "make"
 
 ///|
 pub fn Response::make() -> Response {
@@ -77,7 +77,7 @@ pub impl @js.ToJsValue for ResponseInit with fn to_js_value(
 }
 
 ///|
-fn ResponseInit::make_ffi() -> @js.JsValue = "peter-jerry-ye:worker/response_init" "make"
+fn ResponseInit::make_ffi() -> @js.JsValue = "moonbit-community:worker/response_init" "make"
 
 ///|
 pub fn ResponseInit::make() -> ResponseInit {
@@ -88,7 +88,7 @@ pub fn ResponseInit::make() -> ResponseInit {
 fn ResponseInit::set_status_ffi(
   value : @js.JsValue,
   status : @js.JsValue,
-) -> @js.JsValue = "peter-jerry-ye:worker/response_init" "set_status"
+) -> @js.JsValue = "moonbit-community:worker/response_init" "set_status"
 
 ///|
 #as_free_fn
@@ -107,7 +107,7 @@ pub fn ResponseInit::set_status(
 pub fn ResponseInit::set_status_text_ffi(
   value : @js.JsValue,
   status_text : @js.JsValue,
-) -> @js.JsValue = "peter-jerry-ye:worker/response_init" "set_status_text"
+) -> @js.JsValue = "moonbit-community:worker/response_init" "set_status_text"
 
 ///|
 #as_free_fn

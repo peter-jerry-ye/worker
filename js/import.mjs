@@ -41,7 +41,7 @@ export default {
      * symbol: (description?: string | number) => symbol,
      * null: () => null, undefined: () => undefined, globalThis: () => typeof globalThis
      * }} */
-    "peter-jerry-ye:worker/js": {
+    "moonbit-community:worker/js": {
         is_null: (n) => Object.is(n, null),
         is_undefined: (n) => Object.is(n, undefined),
         is_bool: (n) => Object.is(typeof n, "boolean"),
@@ -59,7 +59,7 @@ export default {
         undefined: () => undefined,
         globalThis: () => globalThis,
     },
-    "peter-jerry-ye:worker/array": {
+    "moonbit-community:worker/array": {
         new: () => [],
         /** @type {(array: any[], value: any) => void} */
         push: (array, value) => { array.push(value) },
@@ -71,25 +71,25 @@ export default {
     spectest: {
         print_char: log
     },
-    "peter-jerry-ye:worker/string": {
+    "moonbit-community:worker/string": {
         length: (/** @type {string} */ str) => str.length,
         /** @type { (codePoint: number[]) => string} */
         fromCodePoint: (codePoint) => String.fromCodePoint(...codePoint),
         toCodePoint: (/** @type {string} */ str) => [...str].map(c => c.codePointAt(0)),
         empty: () => ""
     },
-    "peter-jerry-ye:worker/promise": {
+    "moonbit-community:worker/promise": {
         /** @type {<T, T2>(p: Promise<T>, f: (v: T) => Promise<T2> | T2) => Promise<T2>} */
         then: (p, f) => p.then(f),
         resolve: (/** @type {unknown} */ value) => Promise.resolve(value),
     },
-    "peter-jerry-ye:worker/null": {
+    "moonbit-community:worker/null": {
         /** @type {<T>(n: T | null) => Boolean} */
         is_null: (n) => Object.is(n, null),
         /** @type {<T>(n: T | null) => T | null} */
         get: (n) => n
     },
-    "peter-jerry-ye:worker/iterator": {
+    "moonbit-community:worker/iterator": {
         /** @type { <T>(result: IteratorResult<T>) => boolean | undefined} */
         done: (result) => result.done,
         /** @type { <T>(result: IteratorResult<T>) => any | undefined} */

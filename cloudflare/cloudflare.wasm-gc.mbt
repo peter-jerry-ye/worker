@@ -26,7 +26,7 @@ pub impl @js.ToJsValue for Env with fn to_js_value(value : Env) -> @js.JsValue {
 }
 
 ///|
-fn Env::kv_ffi(self : @js.JsValue, binding : @js.JsValue) -> @js.JsValue = "peter-jerry-ye:worker/cloudflare" "env_get"
+fn Env::kv_ffi(self : @js.JsValue, binding : @js.JsValue) -> @js.JsValue = "moonbit-community:worker/cloudflare" "env_get"
 
 ///|
 pub fn Env::kv_js(self : Env, binding : @js.JsString) -> KVNamespace {
@@ -41,7 +41,7 @@ pub fn Env::kv(self : Env, binding : String) -> KVNamespace {
 }
 
 ///|
-fn Env::d1_ffi(self : @js.JsValue, binding : @js.JsValue) -> @js.JsValue = "peter-jerry-ye:worker/cloudflare" "env_get"
+fn Env::d1_ffi(self : @js.JsValue, binding : @js.JsValue) -> @js.JsValue = "moonbit-community:worker/cloudflare" "env_get"
 
 ///|
 #as_free_fn
@@ -76,7 +76,7 @@ fn KVNamespace::put_string_ffi(
   self : @js.JsValue,
   key : @js.JsValue,
   value : @js.JsValue,
-) -> @js.JsValue = "peter-jerry-ye:worker/cloudflare" "kvnamespace_put_string"
+) -> @js.JsValue = "moonbit-community:worker/cloudflare" "kvnamespace_put_string"
 
 ///|
 #as_free_fn
@@ -110,7 +110,7 @@ pub fn KVNamespace::put_string(
 fn KVNamespace::get_string_ffi(
   self : @js.JsValue,
   key : @js.JsValue,
-) -> @js.JsValue = "peter-jerry-ye:worker/cloudflare" "kvnamespace_get_string"
+) -> @js.JsValue = "moonbit-community:worker/cloudflare" "kvnamespace_get_string"
 
 ///|
 #as_free_fn
@@ -150,7 +150,7 @@ pub impl @js.ToJsValue for D1Database with fn to_js_value(value : D1Database) ->
 fn D1Database::prepare_ffi(
   self : @js.JsValue,
   query : @js.JsValue,
-) -> @js.JsValue = "peter-jerry-ye:worker/cloudflare" "d1_prepare"
+) -> @js.JsValue = "moonbit-community:worker/cloudflare" "d1_prepare"
 
 ///|
 #as_free_fn
@@ -192,7 +192,7 @@ pub impl @js.ToJsValue for D1PreparedStatement with fn to_js_value(
 fn D1PreparedStatement::bind_ffi(
   self : @js.JsValue,
   values : @js.JsValue,
-) -> @js.JsValue = "peter-jerry-ye:worker/cloudflare" "d1_prepared_statement_bind"
+) -> @js.JsValue = "moonbit-community:worker/cloudflare" "d1_prepared_statement_bind"
 
 ///|
 #as_free_fn
@@ -220,7 +220,7 @@ pub fn D1PreparedStatement::bind(
 fn D1PreparedStatement::first_at_ffi(
   self : @js.JsValue,
   colName : @js.JsValue,
-) -> @js.JsValue = "peter-jerry-ye:worker/cloudflare" "d1_prepared_statement_first_at"
+) -> @js.JsValue = "moonbit-community:worker/cloudflare" "d1_prepared_statement_first_at"
 
 ///|
 #as_free_fn
@@ -245,7 +245,7 @@ pub fn D1PreparedStatement::first_at(
 }
 
 ///|
-fn D1PreparedStatement::first_ffi(self : @js.JsValue) -> @js.JsValue = "peter-jerry-ye:worker/cloudflare" "d1_prepared_statement_first"
+fn D1PreparedStatement::first_ffi(self : @js.JsValue) -> @js.JsValue = "moonbit-community:worker/cloudflare" "d1_prepared_statement_first"
 
 ///|
 #as_free_fn
@@ -264,7 +264,7 @@ pub fn D1PreparedStatement::first(
 }
 
 ///|
-fn D1PreparedStatement::run_ffi(self : @js.JsValue) -> @js.JsValue = "peter-jerry-ye:worker/cloudflare" "d1_prepared_statement_run"
+fn D1PreparedStatement::run_ffi(self : @js.JsValue) -> @js.JsValue = "moonbit-community:worker/cloudflare" "d1_prepared_statement_run"
 
 ///|
 #as_free_fn
@@ -283,7 +283,7 @@ pub fn D1PreparedStatement::run(
 }
 
 ///|
-fn D1PreparedStatement::all_ffi(self : @js.JsValue) -> @js.JsValue = "peter-jerry-ye:worker/cloudflare" "d1_prepared_statement_all"
+fn D1PreparedStatement::all_ffi(self : @js.JsValue) -> @js.JsValue = "moonbit-community:worker/cloudflare" "d1_prepared_statement_all"
 
 ///|
 #as_free_fn
@@ -315,7 +315,7 @@ pub impl @js.ToJsValue for D1Response with fn to_js_value(val : D1Response) -> @
 }
 
 ///|
-fn D1Response::success_ffi(self : @js.JsValue) -> @js.JsValue = "peter-jerry-ye:worker/cloudflare" "d1_response_success"
+fn D1Response::success_ffi(self : @js.JsValue) -> @js.JsValue = "moonbit-community:worker/cloudflare" "d1_response_success"
 
 ///|
 pub fn D1Response::success(self : D1Response) -> Bool {
@@ -323,7 +323,7 @@ pub fn D1Response::success(self : D1Response) -> Bool {
 }
 
 ///|
-fn D1Response::meta_ffi(self : @js.JsValue) -> @js.JsValue = "peter-jerry-ye:worker/cloudflare" "d1_response_meta"
+fn D1Response::meta_ffi(self : @js.JsValue) -> @js.JsValue = "moonbit-community:worker/cloudflare" "d1_response_meta"
 
 ///|
 pub fn D1Response::meta(self : D1Response) -> D1Meta {
@@ -331,7 +331,7 @@ pub fn D1Response::meta(self : D1Response) -> D1Meta {
 }
 
 ///|
-fn D1Response::error_ffi(self : @js.JsValue) -> @js.JsValue = "peter-jerry-ye:worker/cloudflare" "d1_response_error"
+fn D1Response::error_ffi(self : @js.JsValue) -> @js.JsValue = "moonbit-community:worker/cloudflare" "d1_response_error"
 
 ///|
 pub fn D1Response::error(self : D1Response) -> @js.JsValue {
@@ -369,7 +369,7 @@ pub impl @js.ToJsValue for D1ResultRecord with fn to_js_value(
 }
 
 ///|
-fn D1ResultRecord::results_ffi(self : @js.JsValue) -> @js.JsValue = "peter-jerry-ye:worker/cloudflare" "d1_result_results"
+fn D1ResultRecord::results_ffi(self : @js.JsValue) -> @js.JsValue = "moonbit-community:worker/cloudflare" "d1_result_results"
 
 ///|
 #as_free_fn

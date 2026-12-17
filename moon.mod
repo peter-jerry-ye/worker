@@ -1,4 +1,4 @@
-name = "peter-jerry-ye/worker"
+name = "moonbit-community/worker"
 
 version = "0.1.0"
 
