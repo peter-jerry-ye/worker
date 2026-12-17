@@ -50,7 +50,7 @@ describe("Authorized request with nothing", () => {
   it("responds with hello world", async () => {
     const response = await SELF.fetch("http://example.com/api", { headers: { Authorization: "MoonBit" } });
     expect(await response.text()).toMatchInlineSnapshot(`"Hello, World!"`);
-    expect(response.ok)
+    expect(response.ok).toBe(true);
   })
 })
 
@@ -62,7 +62,7 @@ describe("Authorized request with put and get", () => {
 
   it("responds with something after put", async () => {
     let response = await SELF.fetch("http://example.com/api/kv", { headers: { Authorization: "MoonBit" }, method: "PUT", body: `{"key": "hello", "value": "world"}` });
-    expect(response.ok);
+    expect(response.ok).toBe(true);
     response = await SELF.fetch("http://example.com/api/kv?key=hello", { headers: { Authorization: "MoonBit" } })
     expect(await response.text()).toMatchInlineSnapshot(`"hello -> world"`);
   })
@@ -85,8 +85,8 @@ describe("Unprotected paths", () => {
 })
 
 describe("REST API with D1 database", () => {
-  beforeEach(() => {
-    env.MY_DB.exec("CREATE TABLE IF NOT EXISTS users(id VARCHAR(50), password VARCHAR(50), role VARCHAR(50));")
+  beforeEach(async () => {
+    await env.MY_DB.exec("CREATE TABLE IF NOT EXISTS users(id VARCHAR(50), password VARCHAR(50), role VARCHAR(50));")
   })
 
   it("fail to get someone unknown", async () => {
@@ -96,7 +96,7 @@ describe("REST API with D1 database", () => {
 
   it("get someone's role after creation", async () => {
     let response = await SELF.fetch("http://example.com/api/d1/user", { method: "PUT", body: JSON.stringify({ username: "moonbit", password: "123456", role: "admin" }) });
-    expect(response.ok);
+    expect(response.ok).toBe(true);
     response = await SELF.fetch("http://example.com/api/d1/user/moonbit");
     expect(await response.text()).toMatchInlineSnapshot(`"admin"`);
   })
